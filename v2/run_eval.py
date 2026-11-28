@@ -22,10 +22,11 @@ from v2 import llm
 from v2.catalog import load_catalog, load_labels, load_predictions, load_queries
 from v2.metrics import ap_at_k, ceiling_recall, recall_at_k
 
-PROMPT_VERSION = "p1"      # bump when a prompt changes, so cached LLM outputs are not reused
+PROMPT_VERSION = "p2"      # p1 = prompts as first written (before traces); p2 = revised after p1 traces
 POOL = 60
 K = 10
-CONFIGS = ["v1_original", "dense_raw", "hybrid_raw", "multiquery_hybrid", "multiquery_xenc", "multiquery_llm"]
+CONFIGS = ["v1_original", "dense_raw", "hybrid_raw", "multiquery_hybrid", "multiquery_xenc", "multiquery_llm",
+           "multiquery_llm_fused"]
 FINAL = "multiquery_llm"
 
 
@@ -93,7 +94,7 @@ def main() -> None:
                     consecutive_errors += 1
                     failures.append(f"parse failed: {q[:60]!r}: {e}")
         if parsed is None:
-            for c in ("multiquery_hybrid", "multiquery_xenc", "multiquery_llm"):
+            for c in ("multiquery_hybrid", "multiquery_xenc", "multiquery_llm", "multiquery_llm_fused"):
                 preds[c][q] = preds["hybrid_raw"][q]
             continue
         parsed_all[q] = parsed
@@ -124,6 +125,8 @@ def main() -> None:
                 preds["multiquery_llm"][q] = pool_ids[:K]
         else:
             preds["multiquery_llm"][q] = pool_ids[:K]
+        # LLM order fused with the retrieval order: items both agree on rise, LLM-only outliers are damped
+        preds["multiquery_llm_fused"][q] = rrf([preds["multiquery_llm"][q], pool_ids])[:K]
         cache_path.write_text(json.dumps(cache, indent=1), encoding="utf-8")
 
     # ---- metrics on the labelled queries ----

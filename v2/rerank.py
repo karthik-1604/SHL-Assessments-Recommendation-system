@@ -10,8 +10,12 @@ SYSTEM = """You are an expert in SHL talent assessments. From the candidate asse
 recruiter should use for this hiring request, most relevant first.
 
 Rules:
-- Cover every essential need (priority 1) with at least one assessment when a suitable one exists, then
-  add more for the most important needs.
+- First, tests that directly measure skills the request explicitly names. When several candidates measure the
+  same named skill (different versions, levels or related tools), include them rather than only one.
+- Then cover the remaining essential needs (priority 1).
+- Add generic ability or personality tests only if the request asks for them, or if slots remain after the
+  explicitly requested skills are covered.
+- Prefer tests over reports about tests, unless the request asks for a report or profile.
 - Prefer assessments that match the stated job level.
 - If a time limit is given, prefer tests whose own duration fits it; duration 0 means unknown.
 - Choose only ids from the candidate list. Return exactly 10 ids if at least 10 candidates are given.

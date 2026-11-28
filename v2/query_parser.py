@@ -19,7 +19,12 @@ P = Personality & Behavior (personality questionnaires, motivation, culture fit,
 S = Simulations (realistic work tasks, e.g. coding, typing, data entry, call handling)
 
 Rules:
-- One need per distinct skill or trait. Each named technology, tool or subject skill is its own K need.
+- Extract only needs that the request states or clearly implies. Do not add generic needs (e.g. cognitive
+  reasoning or personality) unless the request asks for them or the role is non-technical and gives few
+  specific skills.
+- One need per distinct skill or trait. Each named technology, tool or subject skill is its own K need,
+  priority 1. For hands-on technical skills (programming, SQL, testing tools), also add a search query for a
+  coding or practical simulation of that skill.
 - Collaboration, communication, stakeholder management, leadership, culture fit or work style -> a P or C need.
 - Reasoning, aptitude or "cognitive" -> an A need. Spoken or written language proficiency -> a K need.
 - Ignore company boilerplate, benefits and legal text in job descriptions.
