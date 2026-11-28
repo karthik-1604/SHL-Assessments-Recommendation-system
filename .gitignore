@@ -12,3 +12,13 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# local working copies (the committed copies live in data/assignment/)
+/Gen_AI Dataset.csv
+/predictions.csv
+/evaluation_results.json
+/detailed_evaluation_results.json
+cache/label_crawl/
+cache/query_embeddings.pkl
+data/raw/shl_assessments_377.json
+results/

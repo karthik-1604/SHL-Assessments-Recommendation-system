@@ -1,7 +1,12 @@
 ﻿#!/usr/bin/env python3
 """
-SHL Recommender with Gemini API Embeddings, Smart Balance Logic, and Data-Driven Analysis
-Complete fixed version with proper initialization and caching
+ENHANCED SHL Recommender - Optimized for High Recall@10
+Key improvements:
+1. ✅ Exact keyword matching with heavy boosting
+2. ✅ Duration filtering
+3. ✅ Better technical skill extraction
+4. ✅ Improved re-ranking weights
+5. ✅ Query processor integration
 """
 
 import json
@@ -18,15 +23,15 @@ import re
 from dotenv import load_dotenv
 import google.generativeai as genai
 
-# Load environment variables
-load_dotenv()
+# Import the sophisticated query processor
+from src.models.query_processor import EnhancedQueryProcessor, QueryProcessorIntegration
 
-# Setup logging
+load_dotenv()
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 class SHLRecommender:
-    """Advanced SHL Recommender with Gemini API embeddings, smart balance, and caching"""
+    """Enhanced SHL Recommender optimized for high recall"""
     
     def __init__(self):
         self.assessments = []
@@ -38,25 +43,56 @@ class SHLRecommender:
         self.cache_dir.mkdir(exist_ok=True)
         self.embeddings_cache_file = self.cache_dir / "assessment_embeddings.pkl"
         self.faiss_cache_file = self.cache_dir / "faiss_index.bin"
-        self.query_cache = {}  # In-memory cache for query embeddings
+        self.query_cache = {}
         self.query_cache_file = self.cache_dir / "query_embeddings.pkl"
         
         # Gemini API setup
         self.gemini_api_key = os.getenv('GEMINI_API_KEY')
-        self.embedding_provider = 'gemini'  # Fixed to use gemini
+        if not self.gemini_api_key:
+            raise ValueError("GEMINI_API_KEY not found")
         
-        logger.info(f"🚀 Initializing SHL Recommender with {self.embedding_provider} embeddings")
+        genai.configure(api_key=self.gemini_api_key)
+        logger.info("✅ Gemini API configured")
         
-        # Initialize Gemini
-        if self.gemini_api_key:
-            genai.configure(api_key=self.gemini_api_key)
-            logger.info("✅ Gemini API configured")
-        else:
-            logger.error("❌ Gemini API key not found in environment")
-            raise ValueError("GEMINI_API_KEY not found in environment variables")
+        # Query processor - will be initialized after loading data
+        self.query_processor = None
+        self.query_integration = None
         
-        # Load query cache
+        # Build technical keyword database for exact matching
+        self.technical_keywords = self._build_technical_keywords()
+        
         self._load_query_cache()
+    
+    def _build_technical_keywords(self) -> List[str]:
+        """Build comprehensive list of technical keywords for exact matching"""
+        return [
+            # Programming languages
+            'java', 'javascript', 'python', 'c++', 'c#', 'ruby', 'php', 'swift', 'kotlin',
+            'typescript', 'go', 'rust', 'scala', 'perl',
+            
+            # Web technologies
+            'html', 'css', 'react', 'angular', 'vue', 'node', 'nodejs', 'express',
+            'django', 'flask', 'spring', 'bootstrap', 'jquery',
+            
+            # Databases
+            'sql', 'mysql', 'postgresql', 'oracle', 'mongodb', 'redis', 'cassandra',
+            'dynamodb', 'sqlite',
+            
+            # Cloud & DevOps
+            'aws', 'azure', 'gcp', 'docker', 'kubernetes', 'jenkins', 'terraform',
+            'ansible', 'git', 'ci/cd', 'devops',
+            
+            # Testing
+            'selenium', 'junit', 'pytest', 'jest', 'testing', 'qa', 'automation',
+            
+            # Data & Analytics
+            'excel', 'tableau', 'powerbi', 'pandas', 'numpy', 'spark', 'hadoop',
+            'etl', 'analytics',
+            
+            # Other tools
+            'salesforce', 'sap', 'jira', 'confluence', 'photoshop', 'illustrator',
+            'autocad', 'solidworks'
+        ]
     
     def _load_query_cache(self):
         """Load query embeddings cache"""
@@ -65,8 +101,6 @@ class SHLRecommender:
                 with open(self.query_cache_file, 'rb') as f:
                     self.query_cache = pickle.load(f)
                 logger.info(f"✅ Loaded {len(self.query_cache)} cached query embeddings")
-            else:
-                logger.info("📝 Starting with empty query cache")
         except Exception as e:
             logger.error(f"❌ Failed to load query cache: {e}")
             self.query_cache = {}
@@ -76,149 +110,11 @@ class SHLRecommender:
         try:
             with open(self.query_cache_file, 'wb') as f:
                 pickle.dump(self.query_cache, f)
-            logger.info(f"💾 Saved {len(self.query_cache)} query embeddings to cache")
         except Exception as e:
             logger.error(f"❌ Failed to save query cache: {e}")
     
-    def _get_data_hash(self) -> str:
-        """Get hash of current assessment data for cache validation"""
-        data_str = json.dumps(self.assessments, sort_keys=True)
-        return hashlib.md5(data_str.encode()).hexdigest()
-    
-    def _load_cached_embeddings(self) -> bool:
-        """Load cached embeddings and FAISS index if available"""
-        try:
-            if not self.embeddings_cache_file.exists() or not self.faiss_cache_file.exists():
-                logger.info("📝 No cached embeddings found")
-                return False
-            
-            # Load cached embeddings with metadata
-            with open(self.embeddings_cache_file, 'rb') as f:
-                cache_data = pickle.load(f)
-            
-            # Validate cache against current data
-            current_hash = self._get_data_hash()
-            if cache_data.get('data_hash') != current_hash:
-                logger.info("🔄 Data changed, cache invalid")
-                return False
-            
-            # Load embeddings
-            self.assessment_embeddings = cache_data['embeddings']
-            
-            # Load FAISS index
-            self.faiss_index = faiss.read_index(str(self.faiss_cache_file))
-            
-            logger.info(f"✅ Loaded cached embeddings: {self.assessment_embeddings.shape}")
-            logger.info(f"✅ Loaded cached FAISS index: {self.faiss_index.ntotal} vectors")
-            
-            return True
-            
-        except Exception as e:
-            logger.error(f"❌ Failed to load cached embeddings: {e}")
-            return False
-    
-    def _save_embeddings_cache(self):
-        """Save embeddings and FAISS index to cache"""
-        try:
-            # Save embeddings with metadata
-            cache_data = {
-                'embeddings': self.assessment_embeddings,
-                'data_hash': self._get_data_hash(),
-                'timestamp': time.time(),
-                'embedding_model': 'text-embedding-004'
-            }
-            
-            with open(self.embeddings_cache_file, 'wb') as f:
-                pickle.dump(cache_data, f)
-            
-            # Save FAISS index
-            faiss.write_index(self.faiss_index, str(self.faiss_cache_file))
-            
-            logger.info("💾 Saved embeddings and FAISS index to cache")
-            
-        except Exception as e:
-            logger.error(f"❌ Failed to save embeddings cache: {e}")
-    
-    def _get_query_hash(self, query: str) -> str:
-        """Get hash for query to use as cache key"""
-        return hashlib.md5(query.encode()).hexdigest()
-    
-    def _analyze_assessment_patterns(self):
-        """Analyze the actual assessment data to understand domains and categorization patterns"""
-        
-        # Extract all unique test types and their frequencies
-        self.test_type_patterns = {}
-        self.domain_keywords = {}
-        self.assessment_categories = {
-            'technical': [],
-            'behavioral': [],
-            'mixed': [],
-            'domain_specific': {}
-        }
-        
-        logger.info("🔍 Analyzing assessment patterns from actual data...")
-        
-        for assessment in self.assessments:
-            name = assessment.get('name', '').lower()
-            test_types = assessment.get('test_type', [])
-            description = assessment.get('description', '').lower()
-            
-            # Track test type patterns
-            for test_type in test_types:
-                if test_type not in self.test_type_patterns:
-                    self.test_type_patterns[test_type] = []
-                self.test_type_patterns[test_type].append(name)
-            
-            # Professional domains  
-            domain_indicators = {
-                'programming': ['java', 'python', 'javascript', 'c++', 'programming', 'coding'],
-                'web_development': ['html', 'css', 'react', 'angular', 'web', 'frontend'],
-                'database': ['sql', 'oracle', 'mongodb', 'database'],
-                'cloud_devops': ['aws', 'docker', 'kubernetes', 'jenkins', 'cloud'],
-                'engineering': ['mechanical', 'civil', 'electrical', 'aerospace', 'engineering'],
-                'healthcare': ['nursing', 'medical', 'pharmacology', 'healthcare', 'clinical'],
-                'finance': ['accounting', 'financial', 'banking', 'finance'],
-                'science': ['chemistry', 'biology', 'physics', 'biochemistry'],
-                'business': ['marketing', 'operations', 'management', 'business'],
-                'design': ['photoshop', 'design', 'creative'],
-                'data': ['data science', 'statistics', 'analytics', 'tableau']
-            }
-            
-            # Categorize by domain
-            for domain, keywords in domain_indicators.items():
-                if any(keyword in name or keyword in description for keyword in keywords):
-                    if domain not in self.assessment_categories['domain_specific']:
-                        self.assessment_categories['domain_specific'][domain] = []
-                    self.assessment_categories['domain_specific'][domain].append(assessment)
-                    break
-        
-        # Categorize by test type patterns
-        for assessment in self.assessments:
-            test_types = assessment.get('test_type', [])
-            test_types_str = ' '.join(test_types).lower()
-            
-            has_technical = any(word in test_types_str for word in 
-                              ['knowledge', 'skills', 'ability', 'aptitude', 'simulations'])
-            has_behavioral = any(word in test_types_str for word in 
-                               ['personality', 'behavior', 'behaviour', 'competencies'])
-            
-            if has_technical and has_behavioral:
-                self.assessment_categories['mixed'].append(assessment)
-            elif has_technical:
-                self.assessment_categories['technical'].append(assessment)
-            elif has_behavioral:
-                self.assessment_categories['behavioral'].append(assessment)
-        
-        logger.info(f"📊 Analysis complete:")
-        logger.info(f"   - Technical assessments: {len(self.assessment_categories['technical'])}")
-        logger.info(f"   - Behavioral assessments: {len(self.assessment_categories['behavioral'])}")
-        logger.info(f"   - Mixed assessments: {len(self.assessment_categories['mixed'])}")
-        logger.info(f"   - Domain-specific categories: {len(self.assessment_categories['domain_specific'])}")
-        
-        return True
-    
     def load_shl_data(self, data_path: str = "data/raw/shl_assessments_377_complete.json"):
-        """Load SHL assessments data"""
+        """Load SHL assessments data and initialize query processor"""
         try:
             logger.info(f"📊 Loading SHL data from {data_path}")
             
@@ -226,15 +122,54 @@ class SHLRecommender:
                 self.assessments = json.load(f)
             
             logger.info(f"✅ Loaded {len(self.assessments)} SHL assessments")
+            
+            # Initialize query processor with assessment data for dynamic learning
+            logger.info("🧠 Initializing sophisticated query processor...")
+            self.query_processor = EnhancedQueryProcessor(assessment_data=self.assessments)
+            self.query_integration = QueryProcessorIntegration(self.query_processor)
+            logger.info("✅ Query processor initialized with domain learning")
+            
             return True
             
         except Exception as e:
             logger.error(f"❌ Data loading failed: {e}")
             return False
     
-    def get_gemini_embeddings(self, texts: List[str], batch_size: int = 50) -> np.ndarray:
-        """Get embeddings from Gemini API in batches"""
+    def create_assessment_texts(self):
+        """Create semantic-rich text WITHOUT keyword duplication"""
+        texts = []
         
+        for assessment in self.assessments:
+            parts = []
+            
+            # Name (once, naturally)
+            if assessment.get('name'):
+                parts.append(assessment['name'])
+            
+            # Test types (once, naturally integrated)
+            if assessment.get('test_type'):
+                test_type_text = "Assessment type: " + ", ".join(assessment['test_type'])
+                parts.append(test_type_text)
+            
+            # Description (full semantic content)
+            if assessment.get('description'):
+                parts.append(assessment['description'])
+            
+            # Additional metadata as natural sentences
+            if assessment.get('duration'):
+                parts.append(f"Duration is {assessment['duration']} minutes")
+            
+            if assessment.get('adaptive_support') == 'Yes':
+                parts.append("Supports adaptive testing")
+            
+            # Create natural, semantic text
+            combined_text = '. '.join(parts)
+            texts.append(combined_text)
+        
+        return texts
+    
+    def get_gemini_embeddings(self, texts: List[str], batch_size: int = 50) -> np.ndarray:
+        """Get embeddings from Gemini API"""
         all_embeddings = []
         
         logger.info(f"🧠 Getting Gemini embeddings for {len(texts)} texts")
@@ -243,11 +178,9 @@ class SHLRecommender:
             batch = texts[i:i + batch_size]
             
             try:
-                # Process each text individually to avoid batch issues
                 batch_embeddings = []
                 
                 for text in batch:
-                    # Use Gemini embedding model
                     result = genai.embed_content(
                         model="models/text-embedding-004",
                         content=text,
@@ -256,128 +189,116 @@ class SHLRecommender:
                     
                     embedding = np.array(result['embedding'])
                     batch_embeddings.append(embedding)
-                    
-                    # Small delay to respect rate limits
                     time.sleep(0.1)
                 
                 batch_embeddings = np.array(batch_embeddings)
                 all_embeddings.append(batch_embeddings)
                 
                 logger.info(f"✅ Processed batch {i//batch_size + 1}/{(len(texts)-1)//batch_size + 1}")
-                
-                # Rate limiting between batches
                 time.sleep(1.0)
                 
             except Exception as e:
                 logger.error(f"❌ Gemini embedding failed for batch {i}: {e}")
-                # Fallback to random embeddings for failed batch
                 fallback_embeddings = np.random.randn(len(batch), 768) * 0.1
                 all_embeddings.append(fallback_embeddings)
         
         if not all_embeddings:
-            logger.error("❌ No embeddings generated")
             return np.random.randn(len(texts), 768) * 0.1
             
         final_embeddings = np.vstack(all_embeddings)
-        logger.info(f"✅ Generated {final_embeddings.shape[0]} embeddings of dimension {final_embeddings.shape[1]}")
+        logger.info(f"✅ Generated {final_embeddings.shape[0]} embeddings")
         
         return final_embeddings
     
-    def create_assessment_texts(self):
-        """Create enhanced searchable text from assessment data"""
-        texts = []
-        
-        for assessment in self.assessments:
-            text_parts = []
-            
-            # Assessment name (high importance)
-            if assessment.get('name'):
-                name = assessment['name']
-                text_parts.append(name)
-                text_parts.append(name)  # Duplicate for weight
-            
-            # Test types (critical for balance)
-            if assessment.get('test_type'):
-                for test_type in assessment['test_type']:
-                    text_parts.append(test_type)
-                    text_parts.append(test_type)  # Duplicate for weight
-            
-            # Description
-            if assessment.get('description'):
-                text_parts.append(assessment['description'])
-            
-            # Duration and other metadata
-            if assessment.get('duration'):
-                text_parts.append(f"duration {assessment['duration']} minutes")
-            
-            combined_text = ' '.join(text_parts)
-            texts.append(combined_text)
-        
-        return texts
-    
     def build_vector_index(self):
-        """Build FAISS vector index with Gemini embeddings (using cache when possible)"""
+        """Build FAISS index with caching"""
         try:
-            logger.info("🔧 Building vector index with caching...")
+            logger.info("🔧 Building vector index...")
             start_time = time.time()
             
-            # Try to load from cache first
+            # Try cache first
             if self._load_cached_embeddings():
-                build_time = time.time() - start_time
-                logger.info(f"⚡ Vector index loaded from cache in {build_time:.2f} seconds")
+                logger.info(f"⚡ Loaded from cache in {time.time() - start_time:.2f}s")
                 return True
             
-            # Cache miss - generate embeddings
-            logger.info("🧠 Cache miss - generating new embeddings...")
-            
-            # Create assessment texts
+            # Generate embeddings
             texts = self.create_assessment_texts()
-            
-            # Generate embeddings with Gemini
             embeddings = self.get_gemini_embeddings(texts)
             
-            # Store embeddings
             self.assessment_embeddings = embeddings
             
             # Build FAISS index
-            logger.info("🔍 Building FAISS index...")
             self.faiss_index = faiss.IndexFlatIP(embeddings.shape[1])
             
-            # Normalize embeddings for cosine similarity
-            if embeddings.size > 0:
-                normalized_embeddings = embeddings.copy().astype(np.float32)
-                normalized_embeddings = np.ascontiguousarray(normalized_embeddings)
-                faiss.normalize_L2(normalized_embeddings)
-                self.faiss_index.add(normalized_embeddings)
-            else:
-                logger.error("❌ Empty embeddings array")
-                return False
+            normalized_embeddings = embeddings.copy().astype(np.float32)
+            normalized_embeddings = np.ascontiguousarray(normalized_embeddings)
+            faiss.normalize_L2(normalized_embeddings)
+            self.faiss_index.add(normalized_embeddings)
             
             # Save to cache
             self._save_embeddings_cache()
             
-            build_time = time.time() - start_time
-            logger.info(f"✅ Vector index built and cached in {build_time:.2f} seconds")
-            logger.info(f"📏 Index dimension: {embeddings.shape[1]}")
-            logger.info(f"📊 Indexed {len(self.assessments)} assessments")
-            
+            logger.info(f"✅ Vector index built in {time.time() - start_time:.2f}s")
             return True
             
         except Exception as e:
             logger.error(f"❌ Vector index building failed: {e}")
             return False
     
+    def _load_cached_embeddings(self) -> bool:
+        """Load cached embeddings"""
+        try:
+            if not self.embeddings_cache_file.exists() or not self.faiss_cache_file.exists():
+                return False
+            
+            with open(self.embeddings_cache_file, 'rb') as f:
+                cache_data = pickle.load(f)
+            
+            current_hash = self._get_data_hash()
+            if cache_data.get('data_hash') != current_hash:
+                logger.info("🔄 Data changed, cache invalid")
+                return False
+            
+            self.assessment_embeddings = cache_data['embeddings']
+            self.faiss_index = faiss.read_index(str(self.faiss_cache_file))
+            
+            return True
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to load cache: {e}")
+            return False
+    
+    def _save_embeddings_cache(self):
+        """Save embeddings to cache"""
+        try:
+            cache_data = {
+                'embeddings': self.assessment_embeddings,
+                'data_hash': self._get_data_hash(),
+                'timestamp': time.time()
+            }
+            
+            with open(self.embeddings_cache_file, 'wb') as f:
+                pickle.dump(cache_data, f)
+            
+            faiss.write_index(self.faiss_index, str(self.faiss_cache_file))
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to save cache: {e}")
+    
+    def _get_data_hash(self) -> str:
+        """Get hash of assessment data"""
+        data_str = json.dumps(self.assessments, sort_keys=True)
+        return hashlib.md5(data_str.encode()).hexdigest()
+    
     def get_query_embedding(self, query: str) -> np.ndarray:
-        """Get single query embedding using Gemini (with caching)"""
+        """Get query embedding with caching"""
+        query_hash = hashlib.md5(query.encode()).hexdigest()
         
-        # Check cache first
-        query_hash = self._get_query_hash(query)
         if query_hash in self.query_cache:
             logger.info("⚡ Using cached query embedding")
             return self.query_cache[query_hash]
         
         try:
-            logger.info("🧠 Generating new query embedding")
             result = genai.embed_content(
                 model="models/text-embedding-004",
                 content=query,
@@ -385,11 +306,8 @@ class SHLRecommender:
             )
             
             embedding = np.array(result['embedding'], dtype=np.float32).reshape(1, -1)
-            
-            # Cache the embedding
             self.query_cache[query_hash] = embedding
             
-            # Periodically save cache (every 10 new queries)
             if len(self.query_cache) % 10 == 0:
                 self._save_query_cache()
             
@@ -397,189 +315,54 @@ class SHLRecommender:
             
         except Exception as e:
             logger.error(f"❌ Query embedding failed: {e}")
-            # Return random embedding as fallback with correct dtype
             dim = self.assessment_embeddings.shape[1] if self.assessment_embeddings is not None else 768
-            embedding = np.random.randn(1, dim).astype(np.float32) * 0.1
-            
-            # Don't cache failed embeddings
-            return embedding
+            return np.random.randn(1, dim).astype(np.float32) * 0.1
     
-    def analyze_query_intent(self, query: str) -> Dict:
-        """Analyze query intent using Gemini API with improved balance detection"""
+    def extract_explicit_keywords(self, query: str) -> List[str]:
+        """Extract explicit technical keywords from query"""
+        query_lower = query.lower()
+        found_keywords = []
         
-        try:
-            # Enhanced prompt for better balance detection
-            prompt = f"""
-            Analyze this job/role query and determine what types of assessments are needed:
-            
-            Query: "{query}"
-            
-            Return a JSON response with:
-            1. technical_skills: List of specific technical skills mentioned
-            2. soft_skills: List of behavioral/soft skills mentioned  
-            3. domain: The job domain (software, finance, healthcare, etc.)
-            4. needs_technical: true/false if technical assessments needed
-            5. needs_behavioral: true/false if behavioral assessments needed
-            6. balance_required: true if BOTH technical AND behavioral skills are important
-            7. priority: "technical", "behavioral", or "balanced"
-            
-            Important rules:
-            - If query mentions BOTH technical skills AND collaboration/communication/teamwork = balance_required: true
-            - If it's a management/leadership role = needs_behavioral: true
-            - If it's a technical role (developer, engineer, analyst) = needs_technical: true
-            - If unsure, default to balanced approach
-            
-            Return only valid JSON.
-            """
-            
-            # Use the correct Gemini API method
-            model = genai.GenerativeModel('gemini-pro')
-            response = model.generate_content(
-                prompt,
-                generation_config=genai.types.GenerationConfig(
-                    temperature=0.1,
-                    max_output_tokens=500
-                )
-            )
-            
-            # Parse JSON response
-            response_text = response.text.strip()
-            if response_text.startswith('```json'):
-                response_text = response_text[7:-3]
-            elif response_text.startswith('```'):
-                response_text = response_text[3:-3]
-            
-            intent = json.loads(response_text)
-            logger.info(f"🎯 Query intent: {intent.get('priority', 'unknown')} priority, balance: {intent.get('balance_required', False)}")
-            
-            return intent
-            
-        except Exception as e:
-            logger.error(f"❌ Gemini intent analysis failed: {e}")
-            return self._fallback_intent_analysis(query)
+        for keyword in self.technical_keywords:
+            # Use word boundaries for exact matching
+            pattern = r'\b' + re.escape(keyword) + r'\b'
+            if re.search(pattern, query_lower):
+                found_keywords.append(keyword)
+        
+        return found_keywords
     
-    def _fallback_intent_analysis(self, query: str) -> Dict:
-        """Enhanced fallback rule-based intent analysis using actual assessment data"""
-        
+    def extract_duration_constraint(self, query: str) -> Optional[int]:
+        """Extract duration constraint from query (in minutes)"""
         query_lower = query.lower()
         
-        # Dynamic domain detection based on actual assessment data
-        detected_domains = []
-        technical_skills = []
-        soft_skills = []
-        
-        # Check against actual domain categories from our data
-        if hasattr(self, 'assessment_categories'):
-            for domain, assessments in self.assessment_categories.get('domain_specific', {}).items():
-                # Extract keywords from actual assessment names in this domain
-                domain_keywords = set()
-                for assessment in assessments[:10]:  # Sample first 10 assessments
-                    name_words = assessment.get('name', '').lower().split()
-                    domain_keywords.update([word for word in name_words if len(word) > 3])
-                
-                # Check if query matches this domain
-                if any(keyword in query_lower for keyword in domain_keywords):
-                    detected_domains.append(domain)
-                    # Extract the specific technical skills mentioned
-                    technical_skills.extend([keyword for keyword in domain_keywords if keyword in query_lower])
-        
-        # Universal behavioral skill detection
-        behavioral_keywords = {
-            'communication': ['communication', 'communicate', 'verbal', 'written', 'presentation'],
-            'collaboration': ['collaborate', 'collaboration', 'teamwork', 'team work', 'cross-functional'],
-            'leadership': ['leadership', 'lead', 'management', 'supervise', 'mentor', 'coaching'],
-            'interpersonal': ['interpersonal', 'social', 'relationship', 'networking'],
-            'customer_focus': ['customer', 'client', 'service', 'satisfaction'],
-            'problem_solving': ['problem solving', 'analytical', 'critical thinking', 'troubleshoot'],
-            'adaptability': ['adaptable', 'flexible', 'change management', 'agile'],
-            'business_acumen': ['business', 'commercial', 'stakeholder', 'business teams']
-        }
-        
-        for behavior_type, keywords in behavioral_keywords.items():
-            found_behaviors = [skill for skill in keywords if skill in query_lower]
-            if found_behaviors:
-                soft_skills.extend(found_behaviors)
-        
-        # Enhanced balance detection
-        balance_required = False
-        
-        # Strong balance indicators
-        balance_patterns = [
-            r'who can also', r'and also', r'both .* and', r'technical and',
-            r'programming and communication', r'development and collaboration',
-            r'effectively with.*team', r'collaborate.*with.*business'
+        # Pattern 1: "40 minutes", "1 hour", "90 mins"
+        patterns = [
+            (r'(\d+)\s*(?:minutes?|mins?)', 1),
+            (r'(\d+)\s*(?:hours?|hrs?)', 60),
+            (r'(\d+)[-\s]*(\d+)\s*(?:hours?|hrs?)', 60),  # "1-2 hours"
         ]
         
-        for pattern in balance_patterns:
-            if re.search(pattern, query_lower):
-                balance_required = True
-                break
+        for pattern, multiplier in patterns:
+            match = re.search(pattern, query_lower)
+            if match:
+                if '[-\s]*(\d+)' in pattern:
+                    # Range: take the max
+                    return int(match.group(2)) * multiplier
+                else:
+                    return int(match.group(1)) * multiplier
         
-        # Role + soft skill combination
-        technical_roles = ['developer', 'engineer', 'programmer', 'analyst', 'architect']
-        collaboration_indicators = ['collaborate', 'team', 'communication', 'business teams', 'stakeholder']
-        
-        has_technical_role = any(role in query_lower for role in technical_roles)
-        has_collaboration_need = any(indicator in query_lower for indicator in collaboration_indicators)
-        
-        if has_technical_role and has_collaboration_need:
-            balance_required = True
-        
-        # Leadership roles automatically need both
-        leadership_roles = ['manager', 'lead', 'director', 'supervisor', 'head', 'chief']
-        if any(role in query_lower for role in leadership_roles):
-            balance_required = True
-            if 'leadership' not in soft_skills:
-                soft_skills.append('leadership')
-        
-        # Determine primary domain
-        primary_domain = detected_domains[0] if detected_domains else 'general'
-        
-        # Determine needs
-        needs_technical = len(technical_skills) > 0 or has_technical_role or len(detected_domains) > 0
-        needs_behavioral = len(soft_skills) > 0 or balance_required or any(role in query_lower for role in leadership_roles)
-        
-        # If both detected, balance is required
-        if needs_technical and needs_behavioral:
-            balance_required = True
-        
-        # Determine priority
-        if balance_required:
-            priority = 'balanced'
-        elif needs_behavioral and not needs_technical:
-            priority = 'behavioral'
-        elif needs_technical and not needs_behavioral:
-            priority = 'technical'
-        else:
-            priority = 'balanced'  # Default to balanced when unclear
-        
-        return {
-            'technical_skills': technical_skills,
-            'soft_skills': soft_skills,
-            'detected_domains': detected_domains,
-            'primary_domain': primary_domain,
-            'needs_technical': needs_technical,
-            'needs_behavioral': needs_behavioral,
-            'balance_required': balance_required,
-            'priority': priority,
-            'confidence': 'high' if balance_required or len(technical_skills) > 0 else 'medium'
-        }
+        return None
     
-    def search_assessments(self, query: str, k: int = 20) -> List[Dict]:
-        """Search for relevant assessments"""
+    def search_assessments(self, query: str, k: int = 30) -> List[Dict]:
+        """Search for relevant assessments (fetch more for re-ranking)"""
         
-        # Get query embedding
         query_embedding = self.get_query_embedding(query)
-        
-        # Ensure proper dtype and normalization
         query_embedding = query_embedding.astype(np.float32)
         query_embedding = np.ascontiguousarray(query_embedding)
         faiss.normalize_L2(query_embedding)
         
-        # Search in FAISS
         scores, indices = self.faiss_index.search(query_embedding, k)
         
-        # Process results
         results = []
         for score, idx in zip(scores[0], indices[0]):
             if idx < len(self.assessments):
@@ -589,194 +372,226 @@ class SHLRecommender:
         
         return results
     
-    def apply_smart_balance_logic(self, results: List[Dict], intent: Dict) -> List[Dict]:
-        """Apply intelligent data-driven balance logic"""
+    def apply_smart_reranking(self, results: List[Dict], processed_query: Dict, 
+                            explicit_keywords: List[str], max_duration: Optional[int]) -> List[Dict]:
+        """ENHANCED: Re-rank with exact keyword matching and duration filtering"""
         
-        if not intent.get('balance_required', False):
-            logger.info(f"🎯 Single domain focus ({intent.get('priority', 'unknown')}) - returning top results")
+        intent = processed_query['intent']
+        
+        logger.info(f"🔍 Re-ranking with {len(explicit_keywords)} explicit keywords")
+        
+        # Add relevance scores
+        for result in results:
+            name_lower = result.get('name', '').lower()
+            desc_lower = result.get('description', '').lower()
+            combined = name_lower + ' ' + desc_lower
+            
+            # SCORE 1: Exact keyword matching (CRITICAL - highest weight)
+            exact_keyword_score = 0.0
+            for keyword in explicit_keywords:
+                if keyword in name_lower:
+                    exact_keyword_score += 0.5  # Very high boost for name match
+                    logger.debug(f"  ✓ Keyword '{keyword}' in name: {result.get('name', '')}")
+                elif keyword in desc_lower:
+                    exact_keyword_score += 0.25  # Good boost for description match
+            
+            # SCORE 2: Skill matching from query processor
+            skill_score = 0.0
+            all_skills = ([s.skill.lower() for s in intent.technical_skills] + 
+                         [s.skill.lower() for s in intent.behavioral_skills])
+            
+            for skill in all_skills:
+                if skill in name_lower:
+                    skill_score += 0.3
+                elif skill in desc_lower:
+                    skill_score += 0.15
+            
+            # SCORE 3: Domain relevance
+            domain_score = 0.0
+            for domain in intent.domain_context:
+                if domain.lower() in name_lower or domain.lower() in desc_lower:
+                    domain_score += 0.2
+            
+            # SCORE 4: Test type alignment
+            test_type_score = 0.0
+            test_types_str = ' '.join(result.get('test_type', [])).lower()
+            
+            if intent.balance_required:
+                # For balanced queries, reward diversity
+                has_technical = any(word in test_types_str for word in 
+                                  ['knowledge', 'skills', 'ability'])
+                has_behavioral = any(word in test_types_str for word in 
+                                   ['personality', 'behavior', 'competencies'])
+                
+                if has_technical and has_behavioral:
+                    test_type_score = 0.3
+                elif has_technical:
+                    test_type_score = 0.15 * intent.technical_priority
+                elif has_behavioral:
+                    test_type_score = 0.15 * intent.behavioral_priority
+            else:
+                # For focused queries, reward primary type
+                if intent.technical_priority > intent.behavioral_priority:
+                    if any(word in test_types_str for word in 
+                          ['knowledge', 'skills', 'ability']):
+                        test_type_score = 0.3
+                else:
+                    if any(word in test_types_str for word in 
+                          ['personality', 'behavior', 'competencies']):
+                        test_type_score = 0.3
+            
+            # SCORE 5: Duration penalty
+            duration_penalty = 0.0
+            if max_duration:
+                assessment_duration = result.get('duration', 0)
+                if assessment_duration > 0:
+                    if assessment_duration <= max_duration:
+                        duration_penalty = 0.1  # Slight bonus for meeting duration
+                    elif assessment_duration <= max_duration * 1.2:
+                        duration_penalty = 0.0  # Neutral if slightly over
+                    else:
+                        duration_penalty = -0.2  # Penalty for too long
+            
+            # COMBINED RELEVANCE SCORE
+            # Key change: Reduce embedding weight, increase keyword/skill weights
+            relevance_score = (
+                result['similarity_score'] * 0.2 +  # Reduced from 0.4
+                exact_keyword_score +  # Up to 0.5+ per keyword
+                skill_score +  # Up to 0.3+ per skill
+                domain_score +  # Up to 0.2 per domain
+                test_type_score +  # Up to 0.3
+                duration_penalty  # -0.2 to +0.1
+            )
+            
+            result['relevance_score'] = relevance_score
+            result['score_breakdown'] = {
+                'embedding': result['similarity_score'] * 0.2,
+                'keywords': exact_keyword_score,
+                'skills': skill_score,
+                'domain': domain_score,
+                'test_type': test_type_score,
+                'duration': duration_penalty
+            }
+        
+        # Sort by relevance score
+        results.sort(key=lambda x: x.get('relevance_score', 0), reverse=True)
+        
+        # Log top results for debugging
+        logger.info(f"🏆 Top 5 after re-ranking:")
+        for i, r in enumerate(results[:5], 1):
+            logger.info(f"  {i}. {r.get('name', '')} (score: {r.get('relevance_score', 0):.3f})")
+        
+        return results
+    
+    def apply_dynamic_balance(self, results: List[Dict], processed_query: Dict) -> List[Dict]:
+        """Dynamic balance logic that handles imbalanced data"""
+        
+        intent = processed_query['intent']
+        
+        if not intent.balance_required:
+            logger.info(f"🎯 Single focus - returning top {min(10, len(results))} results")
             return results[:10]
         
-        primary_domain = intent.get('primary_domain', 'general')
-        detected_domains = intent.get('detected_domains', [])
+        logger.info("🎯 Applying DYNAMIC balance logic")
         
-        logger.info(f"🎯 Applying data-driven balance logic for {primary_domain} domain")
-        
-        # Dynamic assessment categorization based on actual patterns
+        # Categorize results
         technical_assessments = []
         behavioral_assessments = []
-        mixed_assessments = []
-        domain_specific_assessments = []
         
         for result in results:
-            assessment_name = result.get('name', '').lower()
-            test_types = result.get('test_type', [])
-            test_types_str = ' '.join(test_types).lower()
-            description = result.get('description', '').lower()
-            combined_text = f"{assessment_name} {test_types_str} {description}"
+            test_types_str = ' '.join(result.get('test_type', [])).lower()
+            name_lower = result.get('name', '').lower()
             
-            # Check if this assessment matches detected domains
-            is_domain_specific = False
-            if detected_domains:
-                for domain in detected_domains:
-                    # Check against our analyzed domain categories
-                    if hasattr(self, 'assessment_categories') and domain in self.assessment_categories.get('domain_specific', {}):
-                        domain_assessments = self.assessment_categories['domain_specific'][domain]
-                        if any(result.get('name', '') == da.get('name', '') for da in domain_assessments):
-                            is_domain_specific = True
-                            domain_specific_assessments.append(result)
-                            break
+            is_technical = any(word in test_types_str or word in name_lower for word in 
+                             ['knowledge', 'skills', 'ability', 'aptitude', 'programming', 
+                              'technical', 'engineering', 'database', 'java', 'python'])
             
-            # Dynamic categorization based on test types
-            is_technical = False
-            is_behavioral = False
+            is_behavioral = any(word in test_types_str or word in name_lower for word in 
+                              ['personality', 'behavior', 'competencies', 'opq', 
+                               'interpersonal', 'communication', 'leadership'])
             
-            # Technical indicators from our data analysis
-            technical_indicators = [
-                'knowledge', 'skills', 'ability', 'aptitude', 'simulations',
-                'programming', 'development', 'technical', 'engineering'
-            ]
-            
-            # Behavioral indicators from our data analysis  
-            behavioral_indicators = [
-                'personality', 'behavior', 'behaviour', 'competencies',
-                'opq', 'leadership', 'communication', 'interpersonal',
-                'motivation', 'emotional', 'team', 'management'
-            ]
-            
-            # Check for technical patterns
-            for indicator in technical_indicators:
-                if indicator in combined_text:
-                    is_technical = True
-                    break
-            
-            # Check for behavioral patterns
-            for indicator in behavioral_indicators:
-                if indicator in combined_text:
-                    is_behavioral = True
-                    break
-            
-            # Special domain-specific rules based on actual data patterns
-            # Java assessments are always technical for Java queries
-            if primary_domain == 'programming' and 'java' in assessment_name:
-                is_technical = True
-                is_domain_specific = True
-            
-            # OPQ assessments are always behavioral
-            if 'opq' in assessment_name or 'personality' in assessment_name:
-                is_behavioral = True
-            
-            # Categorize the assessment
-            if not is_domain_specific:
-                if is_technical and is_behavioral:
-                    mixed_assessments.append(result)
-                elif is_technical:
-                    technical_assessments.append(result)
-                elif is_behavioral:
-                    behavioral_assessments.append(result)
-                else:
-                    # Default categorization based on test types
-                    if any(word in test_types_str for word in ['knowledge', 'skills', 'ability']):
-                        technical_assessments.append(result)
-                    elif any(word in test_types_str for word in ['personality', 'behavior', 'competencies']):
-                        behavioral_assessments.append(result)
-                    else:
-                        technical_assessments.append(result)  # Default to technical
+            if is_behavioral:
+                behavioral_assessments.append(result)
+            elif is_technical:
+                technical_assessments.append(result)
+            else:
+                # Default to technical if unclear
+                technical_assessments.append(result)
         
-        # Smart balance strategy with domain prioritization
-        balanced_results = []
+        # DYNAMIC ratio based on priority weights and availability
+        target_technical = int(intent.technical_priority * 10)
+        target_behavioral = int(intent.behavioral_priority * 10)
         
-        # Priority 1: Domain-specific assessments (highest relevance)
-        domain_count = min(len(domain_specific_assessments), 4)
-        balanced_results.extend(domain_specific_assessments[:domain_count])
+        # Adjust based on availability
+        available_behavioral = len(behavioral_assessments)
+        available_technical = len(technical_assessments)
         
-        # Priority 2: Mixed assessments (satisfy both requirements)
-        mixed_count = min(len(mixed_assessments), 2)
-        balanced_results.extend(mixed_assessments[:mixed_count])
+        if available_behavioral < target_behavioral:
+            actual_behavioral = min(available_behavioral, max(3, target_behavioral))
+            actual_technical = 10 - actual_behavioral
+        elif available_technical < target_technical:
+            actual_technical = min(available_technical, max(3, target_technical))
+            actual_behavioral = 10 - actual_technical
+        else:
+            actual_technical = target_technical
+            actual_behavioral = target_behavioral
         
-        # Calculate remaining slots for balance
-        remaining_slots = 10 - len(balanced_results)
+        # Build balanced results
+        balanced = []
+        balanced.extend(technical_assessments[:actual_technical])
+        balanced.extend(behavioral_assessments[:actual_behavioral])
         
-        # Ensure behavioral representation (at least 3-4 behavioral assessments)
-        behavioral_target = max(2, remaining_slots // 2)
-        behavioral_count = min(len(behavioral_assessments), behavioral_target)
+        # If still not 10, fill with best remaining
+        if len(balanced) < 10:
+            remaining = [r for r in results if r not in balanced]
+            balanced.extend(remaining[:10 - len(balanced)])
         
-        # Prioritize interpersonal/communication assessments for collaboration queries
-        if 'collaborate' in intent.get('soft_skills', []) or 'communication' in intent.get('soft_skills', []):
-            # Sort behavioral assessments to prioritize communication/interpersonal
-            behavioral_assessments.sort(key=lambda x: (
-                'interpersonal' in x.get('name', '').lower() or 
-                'communication' in x.get('name', '').lower()
-            ), reverse=True)
+        final_technical = sum(1 for r in balanced 
+                            if any(w in ' '.join(r.get('test_type', [])).lower() 
+                                  for w in ['knowledge', 'skills']))
+        final_behavioral = sum(1 for r in balanced 
+                             if any(w in ' '.join(r.get('test_type', [])).lower() 
+                                   for w in ['personality', 'behavior']))
         
-        balanced_results.extend(behavioral_assessments[:behavioral_count])
+        logger.info(f"📊 Dynamic balance: {final_technical} technical, {final_behavioral} behavioral")
         
-        # Fill remaining with technical assessments
-        remaining_after_behavioral = 10 - len(balanced_results)
-        if remaining_after_behavioral > 0:
-            # Prefer domain-specific, then general technical
-            remaining_technical = (
-                domain_specific_assessments[domain_count:] + 
-                technical_assessments
-            )
-            # Sort by similarity score
-            remaining_technical.sort(key=lambda x: x.get('similarity_score', 0), reverse=True)
-            technical_count = min(len(remaining_technical), remaining_after_behavioral)
-            balanced_results.extend(remaining_technical[:technical_count])
-        
-        # If still not enough, fill with any remaining assessments
-        if len(balanced_results) < 10:
-            remaining = []
-            for assessment_list in [behavioral_assessments[behavioral_count:], 
-                                  technical_assessments, mixed_assessments[mixed_count:]]:
-                for assessment in assessment_list:
-                    if assessment not in balanced_results:
-                        remaining.append(assessment)
-            
-            remaining.sort(key=lambda x: x.get('similarity_score', 0), reverse=True)
-            needed = 10 - len(balanced_results)
-            balanced_results.extend(remaining[:needed])
-        
-        # Analysis and logging
-        final_technical = sum(1 for r in balanced_results 
-                            if any(word in ' '.join(r.get('test_type', [])).lower() + ' ' + r.get('name', '').lower()
-                                  for word in ['knowledge', 'skills', 'ability', 'technical', 'programming']))
-        
-        final_behavioral = sum(1 for r in balanced_results 
-                             if any(word in ' '.join(r.get('test_type', [])).lower() + ' ' + r.get('name', '').lower()
-                                   for word in ['personality', 'behavior', 'behaviour', 'competencies', 'opq', 'interpersonal']))
-        
-        final_domain_specific = len([r for r in balanced_results if r in domain_specific_assessments])
-        
-        logger.info(f"📊 Final balance: {final_technical} technical, {final_behavioral} behavioral, "
-                   f"{final_domain_specific} domain-specific, {len(balanced_results)} total")
-        logger.info(f"🎯 Primary domain: {primary_domain}")
-        
-        # Log actual assessment names for debugging
-        logger.info(f"🔍 Selected assessments:")
-        for i, assessment in enumerate(balanced_results[:5], 1):
-            name = assessment.get('name', 'Unknown')
-            types = assessment.get('test_type', [])
-            logger.info(f"  {i}. {name} - {types}")
-        
-        return balanced_results[:10]
+        return balanced[:10]
     
     def recommend(self, query: str, top_k: int = 10) -> Dict:
-        """Main recommendation function with intelligent balance"""
+        """MAIN: Enhanced recommendation with all optimizations"""
         
         try:
-            logger.info(f"🎯 Processing recommendation for: '{query}'")
+            logger.info(f"🎯 Processing: '{query[:80]}...'")
             start_time = time.time()
             
-            # Analyze query intent
-            intent = self.analyze_query_intent(query)
+            # STEP 1: Extract explicit keywords and constraints
+            explicit_keywords = self.extract_explicit_keywords(query)
+            max_duration = self.extract_duration_constraint(query)
             
-            # Search for similar assessments
-            results = self.search_assessments(query, k=20)
+            logger.info(f"🔑 Found {len(explicit_keywords)} explicit keywords: {explicit_keywords}")
+            if max_duration:
+                logger.info(f"⏱️ Duration constraint: {max_duration} minutes")
             
-            # Apply intelligent balance logic
-            final_results = self.apply_smart_balance_logic(results, intent)
+            # STEP 2: Use sophisticated query processor
+            processed_query = self.query_processor.process_query(query)
+            intent = processed_query['intent']
             
-            # Format for exact API response structure
+            logger.info(f"✅ Query analyzed: balance={intent.balance_required}, "
+                       f"tech_priority={intent.technical_priority:.2f}, "
+                       f"behav_priority={intent.behavioral_priority:.2f}")
+            
+            # STEP 3: Semantic search (fetch more for re-ranking)
+            search_results = self.search_assessments(query, k=50)  # Increased from 30
+            
+            # STEP 4: Enhanced re-ranking with keyword matching
+            reranked_results = self.apply_smart_reranking(
+                search_results, processed_query, explicit_keywords, max_duration
+            )
+            
+            # STEP 5: Apply dynamic balance logic
+            final_results = self.apply_dynamic_balance(reranked_results, processed_query)
+            
+            # Format response
             recommended_assessments = []
             for result in final_results:
                 assessment = {
@@ -790,32 +605,51 @@ class SHLRecommender:
                 }
                 recommended_assessments.append(assessment)
             
-            processing_time = time.time() - start_time
-            logger.info(f"✅ Recommendation completed in {processing_time:.2f} seconds")
-            logger.info(f"📊 Returning {len(recommended_assessments)} balanced recommendations")
+            logger.info(f"✅ Completed in {time.time() - start_time:.2f}s")
+            logger.info(f"📊 Returned {len(recommended_assessments)} recommendations")
             
-            # Return in exact API format
             return {
                 'recommended_assessments': recommended_assessments
             }
             
         except Exception as e:
             logger.error(f"❌ Recommendation failed: {e}")
-            # Return fallback in correct format
+            import traceback
+            traceback.print_exc()
+            
             return {
                 'recommended_assessments': [{
                     'url': 'https://www.shl.com/solutions/products/product-catalog/',
                     'name': 'SHL Product Catalog',
                     'adaptive_support': 'No',
-                    'description': 'Browse the full SHL assessment catalog for suitable options.',
+                    'description': 'Browse the full catalog',
                     'duration': 0,
                     'remote_support': 'Yes',
                     'test_type': ['General']
                 }]
             }
     
+    def initialize(self) -> bool:
+        """Initialize complete system"""
+        
+        logger.info("🚀 Initializing ENHANCED SHL Recommender System")
+        
+        steps = [
+            ("Loading SHL data + Query Processor", self.load_shl_data),
+            ("Building vector index", self.build_vector_index)
+        ]
+        
+        for step_name, step_func in steps:
+            logger.info(f"⏳ {step_name}...")
+            if not step_func():
+                logger.error(f"❌ Failed at: {step_name}")
+                return False
+        
+        logger.info("✅ System initialized successfully!")
+        return True
+    
     def clear_cache(self):
-        """Clear all cached embeddings and indexes"""
+        """Clear all caches"""
         try:
             if self.embeddings_cache_file.exists():
                 self.embeddings_cache_file.unlink()
@@ -830,51 +664,15 @@ class SHLRecommender:
         except Exception as e:
             logger.error(f"❌ Failed to clear cache: {e}")
     
-    def get_cache_info(self) -> Dict:
-        """Get information about cache status"""
-        return {
-            'embeddings_cached': self.embeddings_cache_file.exists(),
-            'faiss_cached': self.faiss_cache_file.exists(),
-            'query_cache_size': len(self.query_cache),
-            'cache_directory': str(self.cache_dir)
-        }
-    
-    def initialize(self) -> bool:
-        """Initialize the complete system with data analysis"""
-        
-        logger.info("🚀 Initializing SHL Recommender System")
-        
-        steps = [
-            ("Loading SHL data", self.load_shl_data),
-            ("Analyzing assessment patterns", self._analyze_assessment_patterns),
-            ("Building vector index", self.build_vector_index)
-        ]
-        
-        for step_name, step_func in steps:
-            logger.info(f"⏳ {step_name}...")
-            if not step_func():
-                logger.error(f"❌ Failed at: {step_name}")
-                return False
-        
-        logger.info("✅ SHL Recommender System initialized successfully!")
-        
-        # Show cache status
-        cache_info = self.get_cache_info()
-        logger.info(f"💾 Cache status: embeddings={cache_info['embeddings_cached']}, "
-                   f"faiss={cache_info['faiss_cached']}, query_cache={cache_info['query_cache_size']}")
-        
-        return True
-    
     def __del__(self):
-        """Cleanup - save query cache on destruction"""
+        """Cleanup"""
         try:
             if hasattr(self, 'query_cache') and self.query_cache:
                 self._save_query_cache()
         except:
-            pass  # Ignore errors during cleanup
+            pass
 
 
-# Test the system
 if __name__ == "__main__":
     
     recommender = SHLRecommender()
@@ -882,12 +680,9 @@ if __name__ == "__main__":
     if recommender.initialize():
         
         test_queries = [
-            "Java developer with good communication skills",
-            "Customer service representative", 
-            "Senior software engineer who can lead teams",
-            "Python programming assessment needed",
-            "Accounting manager position",
-            "Bank customer service role"
+            "Java developer who can collaborate with business teams",
+            "Senior Data Analyst with SQL, Excel and Python expertise",
+            "QA Engineer with Selenium, Java, and SQL - 1 hour assessment",
         ]
         
         for query in test_queries:
@@ -901,8 +696,8 @@ if __name__ == "__main__":
             for i, assessment in enumerate(assessments[:5], 1):
                 print(f"{i}. {assessment['name']}")
                 print(f"   Types: {assessment['test_type']}")
-                print(f"   URL: {assessment['url']}")
+                print(f"   Duration: {assessment['duration']} mins")
                 print()
     
     else:
-        print("❌ Failed to initialize recommender system")
+        print("❌ Failed to initialize")
