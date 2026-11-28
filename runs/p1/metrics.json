@@ -1,0 +1,345 @@
+{
+ "ceiling_recall@10": 0.7977777777777777,
+ "v1_original": {
+  "n": 10,
+  "mean_recall@10": 0.1511111111111111,
+  "map@10": 0.07175000000000001,
+  "per_query": [
+   {
+    "query": "I am hiring for Java developers who can also collaborate effectively w",
+    "recall@10": 0.4,
+    "ap@10": 0.14666666666666667
+   },
+   {
+    "query": "I want to hire new graduates for a sales role in my company, the budge",
+    "recall@10": 0.1111111111111111,
+    "ap@10": 0.1111111111111111
+   },
+   {
+    "query": "I am looking for a COO for my company in China and I want to see if th",
+    "recall@10": 0.16666666666666666,
+    "ap@10": 0.027777777777777776
+   },
+   {
+    "query": "KEY RESPONSIBITILES: Manage the sound-scape of the station through app",
+    "recall@10": 0.2,
+    "ap@10": 0.05
+   },
+   {
+    "query": "Content Writer required, expert in English and SEO.",
+    "recall@10": 0.0,
+    "ap@10": 0.0
+   },
+   {
+    "query": "Find me 1 hour long assesment for the below job at SHL Job Description",
+    "recall@10": 0.3333333333333333,
+    "ap@10": 0.17777777777777778
+   },
+   {
+    "query": "ICICI Bank Assistant Admin, Experience required 0-2 years, test should",
+    "recall@10": 0.0,
+    "ap@10": 0.0
+   },
+   {
+    "query": "We're looking for a Marketing Manager who can drive Recro\u2019s brand posi",
+    "recall@10": 0.0,
+    "ap@10": 0.0
+   },
+   {
+    "query": "Based on the JD below recommend me assessment for the Consultant posit",
+    "recall@10": 0.0,
+    "ap@10": 0.0
+   },
+   {
+    "query": "I want to hire a Senior Data Analyst with 5 years of experience and ex",
+    "recall@10": 0.3,
+    "ap@10": 0.20416666666666666
+   }
+  ]
+ },
+ "dense_raw": {
+  "n": 10,
+  "mean_recall@10": 0.24555555555555553,
+  "map@10": 0.14326190476190476,
+  "per_query": [
+   {
+    "query": "I am hiring for Java developers who can also collaborate effectively w",
+    "recall@10": 0.6,
+    "ap@10": 0.27999999999999997
+   },
+   {
+    "query": "I want to hire new graduates for a sales role in my company, the budge",
+    "recall@10": 0.2222222222222222,
+    "ap@10": 0.15555555555555556
+   },
+   {
+    "query": "I am looking for a COO for my company in China and I want to see if th",
+    "recall@10": 0.3333333333333333,
+    "ap@10": 0.07539682539682539
+   },
+   {
+    "query": "KEY RESPONSIBITILES: Manage the sound-scape of the station through app",
+    "recall@10": 0.4,
+    "ap@10": 0.27999999999999997
+   },
+   {
+    "query": "Content Writer required, expert in English and SEO.",
+    "recall@10": 0.6,
+    "ap@10": 0.475
+   },
+   {
+    "query": "Find me 1 hour long assesment for the below job at SHL Job Description",
+    "recall@10": 0.0,
+    "ap@10": 0.0
+   },
+   {
+    "query": "ICICI Bank Assistant Admin, Experience required 0-2 years, test should",
+    "recall@10": 0.0,
+    "ap@10": 0.0
+   },
+   {
+    "query": "We're looking for a Marketing Manager who can drive Recro\u2019s brand posi",
+    "recall@10": 0.0,
+    "ap@10": 0.0
+   },
+   {
+    "query": "Based on the JD below recommend me assessment for the Consultant posit",
+    "recall@10": 0.0,
+    "ap@10": 0.0
+   },
+   {
+    "query": "I want to hire a Senior Data Analyst with 5 years of experience and ex",
+    "recall@10": 0.3,
+    "ap@10": 0.16666666666666666
+   }
+  ]
+ },
+ "hybrid_raw": {
+  "n": 10,
+  "mean_recall@10": 0.29555555555555557,
+  "map@10": 0.1721904761904762,
+  "per_query": [
+   {
+    "query": "I am hiring for Java developers who can also collaborate effectively w",
+    "recall@10": 0.6,
+    "ap@10": 0.33214285714285713
+   },
+   {
+    "query": "I want to hire new graduates for a sales role in my company, the budge",
+    "recall@10": 0.2222222222222222,
+    "ap@10": 0.13333333333333333
+   },
+   {
+    "query": "I am looking for a COO for my company in China and I want to see if th",
+    "recall@10": 0.16666666666666666,
+    "ap@10": 0.023809523809523808
+   },
+   {
+    "query": "KEY RESPONSIBITILES: Manage the sound-scape of the station through app",
+    "recall@10": 0.4,
+    "ap@10": 0.3
+   },
+   {
+    "query": "Content Writer required, expert in English and SEO.",
+    "recall@10": 0.8,
+    "ap@10": 0.6142857142857142
+   },
+   {
+    "query": "Find me 1 hour long assesment for the below job at SHL Job Description",
+    "recall@10": 0.0,
+    "ap@10": 0.0
+   },
+   {
+    "query": "ICICI Bank Assistant Admin, Experience required 0-2 years, test should",
+    "recall@10": 0.16666666666666666,
+    "ap@10": 0.041666666666666664
+   },
+   {
+    "query": "We're looking for a Marketing Manager who can drive Recro\u2019s brand posi",
+    "recall@10": 0.2,
+    "ap@10": 0.03333333333333333
+   },
+   {
+    "query": "Based on the JD below recommend me assessment for the Consultant posit",
+    "recall@10": 0.0,
+    "ap@10": 0.0
+   },
+   {
+    "query": "I want to hire a Senior Data Analyst with 5 years of experience and ex",
+    "recall@10": 0.4,
+    "ap@10": 0.24333333333333332
+   }
+  ]
+ },
+ "multiquery_hybrid": {
+  "n": 10,
+  "mean_recall@10": 0.31,
+  "map@10": 0.14985008818342152,
+  "per_query": [
+   {
+    "query": "I am hiring for Java developers who can also collaborate effectively w",
+    "recall@10": 0.6,
+    "ap@10": 0.19666666666666668
+   },
+   {
+    "query": "I want to hire new graduates for a sales role in my company, the budge",
+    "recall@10": 0.1111111111111111,
+    "ap@10": 0.015873015873015872
+   },
+   {
+    "query": "I am looking for a COO for my company in China and I want to see if th",
+    "recall@10": 0.5,
+    "ap@10": 0.4166666666666667
+   },
+   {
+    "query": "KEY RESPONSIBITILES: Manage the sound-scape of the station through app",
+    "recall@10": 0.4,
+    "ap@10": 0.26666666666666666
+   },
+   {
+    "query": "Content Writer required, expert in English and SEO.",
+    "recall@10": 0.8,
+    "ap@10": 0.2812698412698412
+   },
+   {
+    "query": "Find me 1 hour long assesment for the below job at SHL Job Description",
+    "recall@10": 0.2222222222222222,
+    "ap@10": 0.05246913580246913
+   },
+   {
+    "query": "ICICI Bank Assistant Admin, Experience required 0-2 years, test should",
+    "recall@10": 0.16666666666666666,
+    "ap@10": 0.16666666666666666
+   },
+   {
+    "query": "We're looking for a Marketing Manager who can drive Recro\u2019s brand posi",
+    "recall@10": 0.0,
+    "ap@10": 0.0
+   },
+   {
+    "query": "Based on the JD below recommend me assessment for the Consultant posit",
+    "recall@10": 0.0,
+    "ap@10": 0.0
+   },
+   {
+    "query": "I want to hire a Senior Data Analyst with 5 years of experience and ex",
+    "recall@10": 0.3,
+    "ap@10": 0.10222222222222221
+   }
+  ]
+ },
+ "multiquery_xenc": {
+  "n": 10,
+  "mean_recall@10": 0.2722222222222222,
+  "map@10": 0.17849735449735446,
+  "per_query": [
+   {
+    "query": "I am hiring for Java developers who can also collaborate effectively w",
+    "recall@10": 0.8,
+    "ap@10": 0.46571428571428564
+   },
+   {
+    "query": "I want to hire new graduates for a sales role in my company, the budge",
+    "recall@10": 0.0,
+    "ap@10": 0.0
+   },
+   {
+    "query": "I am looking for a COO for my company in China and I want to see if th",
+    "recall@10": 0.3333333333333333,
+    "ap@10": 0.12037037037037036
+   },
+   {
+    "query": "KEY RESPONSIBITILES: Manage the sound-scape of the station through app",
+    "recall@10": 0.2,
+    "ap@10": 0.2
+   },
+   {
+    "query": "Content Writer required, expert in English and SEO.",
+    "recall@10": 0.6,
+    "ap@10": 0.39999999999999997
+   },
+   {
+    "query": "Find me 1 hour long assesment for the below job at SHL Job Description",
+    "recall@10": 0.2222222222222222,
+    "ap@10": 0.2222222222222222
+   },
+   {
+    "query": "ICICI Bank Assistant Admin, Experience required 0-2 years, test should",
+    "recall@10": 0.16666666666666666,
+    "ap@10": 0.16666666666666666
+   },
+   {
+    "query": "We're looking for a Marketing Manager who can drive Recro\u2019s brand posi",
+    "recall@10": 0.0,
+    "ap@10": 0.0
+   },
+   {
+    "query": "Based on the JD below recommend me assessment for the Consultant posit",
+    "recall@10": 0.0,
+    "ap@10": 0.0
+   },
+   {
+    "query": "I want to hire a Senior Data Analyst with 5 years of experience and ex",
+    "recall@10": 0.4,
+    "ap@10": 0.21000000000000002
+   }
+  ]
+ },
+ "multiquery_llm": {
+  "n": 10,
+  "mean_recall@10": 0.3288888888888889,
+  "map@10": 0.24818518518518515,
+  "per_query": [
+   {
+    "query": "I am hiring for Java developers who can also collaborate effectively w",
+    "recall@10": 0.8,
+    "ap@10": 0.6642857142857143
+   },
+   {
+    "query": "I want to hire new graduates for a sales role in my company, the budge",
+    "recall@10": 0.0,
+    "ap@10": 0.0
+   },
+   {
+    "query": "I am looking for a COO for my company in China and I want to see if th",
+    "recall@10": 0.5,
+    "ap@10": 0.3833333333333333
+   },
+   {
+    "query": "KEY RESPONSIBITILES: Manage the sound-scape of the station through app",
+    "recall@10": 0.6,
+    "ap@10": 0.3657142857142857
+   },
+   {
+    "query": "Content Writer required, expert in English and SEO.",
+    "recall@10": 0.4,
+    "ap@10": 0.4
+   },
+   {
+    "query": "Find me 1 hour long assesment for the below job at SHL Job Description",
+    "recall@10": 0.2222222222222222,
+    "ap@10": 0.18518518518518517
+   },
+   {
+    "query": "ICICI Bank Assistant Admin, Experience required 0-2 years, test should",
+    "recall@10": 0.16666666666666666,
+    "ap@10": 0.16666666666666666
+   },
+   {
+    "query": "We're looking for a Marketing Manager who can drive Recro\u2019s brand posi",
+    "recall@10": 0.2,
+    "ap@10": 0.05
+   },
+   {
+    "query": "Based on the JD below recommend me assessment for the Consultant posit",
+    "recall@10": 0.2,
+    "ap@10": 0.06666666666666667
+   },
+   {
+    "query": "I want to hire a Senior Data Analyst with 5 years of experience and ex",
+    "recall@10": 0.2,
+    "ap@10": 0.2
+   }
+  ]
+ }
+}

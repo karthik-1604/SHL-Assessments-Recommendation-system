@@ -1,0 +1,784 @@
+{
+ "I am hiring for Java developers who can also collaborate effectively with my business teams. Looking for an assessment(s) that can be completed in 40 minutes.": {
+  "role": "Java Developer",
+  "job_levels": [
+   "Professional Individual Contributor"
+  ],
+  "max_duration_minutes": 40,
+  "needs": [
+   {
+    "what": "Java programming proficiency",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Collaboration and interpersonal communication",
+    "test_type": "P",
+    "priority": 1
+   },
+   {
+    "what": "Cognitive reasoning ability",
+    "test_type": "A",
+    "priority": 2
+   }
+  ],
+  "search_queries": [
+   "Java programming knowledge",
+   "interpersonal communication skills",
+   "cognitive reasoning ability",
+   "software development aptitude"
+  ]
+ },
+ "I want to hire new graduates for a sales role in my company, the budget is for about an hour for each test. Give me some options": {
+  "role": "Graduate Sales Representative",
+  "job_levels": [
+   "Graduate"
+  ],
+  "max_duration_minutes": 60,
+  "needs": [
+   {
+    "what": "Numerical reasoning",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Verbal reasoning",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Sales personality and motivation",
+    "test_type": "P",
+    "priority": 1
+   },
+   {
+    "what": "Situational judgement for sales",
+    "test_type": "B",
+    "priority": 2
+   }
+  ],
+  "search_queries": [
+   "numerical reasoning test",
+   "verbal reasoning test",
+   "occupational personality questionnaire",
+   "sales aptitude assessment",
+   "situational judgement test for sales"
+  ]
+ },
+ "I am looking for a COO for my company in China and I want to see if they are culturally a right fit for our company. Suggest me an assessment that they can complete in about an hour": {
+  "role": "Chief Operating Officer",
+  "job_levels": [
+   "Executive"
+  ],
+  "max_duration_minutes": 60,
+  "needs": [
+   {
+    "what": "Executive leadership and strategic decision making",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Cultural fit and organizational alignment",
+    "test_type": "P",
+    "priority": 1
+   },
+   {
+    "what": "Executive personality and behavioral traits",
+    "test_type": "P",
+    "priority": 1
+   },
+   {
+    "what": "Situational judgement for senior leadership",
+    "test_type": "B",
+    "priority": 2
+   }
+  ],
+  "search_queries": [
+   "Executive personality questionnaire",
+   "Leadership potential assessment",
+   "Cultural fit and values alignment",
+   "Executive situational judgement test",
+   "Strategic thinking aptitude"
+  ]
+ },
+ "KEY RESPONSIBITILES: Manage the sound-scape of the station through appropriate creative and marketing interventions to Increase or Maintain the listenership Acts as an interface between Programming & sales team, thereby supporting the sales team by providing creative inputs in order to increase the overall ad spends by clients Build brand Mirchi by ideating fresh programming initiatives on air campaigns, programming led on-ground events & new properties to ensure brand differentiation & thus increase brand recall at station level Invest time in local RJs to grow & develop them as local celebrities Through strong networking, must focus on identifying the best of local talent and ensure to bring the creative minds from the market on board with Mirchi Build radio as a category for both listeners & advertisers People Management Identifying the right talent and investing time in developing them by frequent feedback on their performance Monitor, Coach and mentor team members on a regular basis Development of Jocks as per guidelines Must have an eye to spot the local talent to fill up vacancies locally TECHNICAL SKILLS & QUALIFICATION REQUIRED: Graduation / Post Graduation (Any specialisation) with 8 -12 years of relevant experience Experience in digital content conceptualisation Strong branding focus Must be well-read in variety of areas and must keep up with the latest events in the city / cluster / country Must know to read, write & speak English PERSONAL ATTRIBUTES: Excellent communication skills Good interpersonal skills People management Suggest me some tests for the above jd. The duration should be at most 90 mins": {
+  "role": "Radio Station Programming Manager",
+  "job_levels": [
+   "Manager"
+  ],
+  "max_duration_minutes": 90,
+  "needs": [
+   {
+    "what": "Verbal reasoning for complex information processing",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Leadership and people management competencies",
+    "test_type": "C",
+    "priority": 1
+   },
+   {
+    "what": "English language proficiency",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Occupational personality and work style",
+    "test_type": "P",
+    "priority": 1
+   },
+   {
+    "what": "Digital content conceptualization and creative thinking",
+    "test_type": "E",
+    "priority": 2
+   },
+   {
+    "what": "Interpersonal communication and stakeholder management",
+    "test_type": "C",
+    "priority": 1
+   }
+  ],
+  "search_queries": [
+   "verbal reasoning test",
+   "leadership and management competencies",
+   "English language proficiency assessment",
+   "occupational personality questionnaire",
+   "creative thinking and problem solving simulation",
+   "interpersonal communication skills assessment"
+  ]
+ },
+ "Content Writer required, expert in English and SEO.": {
+  "role": "Content Writer",
+  "job_levels": [
+   "Professional Individual Contributor"
+  ],
+  "max_duration_minutes": null,
+  "needs": [
+   {
+    "what": "English language proficiency",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "SEO knowledge",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Verbal reasoning",
+    "test_type": "A",
+    "priority": 2
+   },
+   {
+    "what": "Writing skills",
+    "test_type": "S",
+    "priority": 1
+   }
+  ],
+  "search_queries": [
+   "English language proficiency test",
+   "SEO knowledge assessment",
+   "Verbal reasoning ability",
+   "Writing skills simulation",
+   "Content creation assessment"
+  ]
+ },
+ "Find me 1 hour long assesment for the below job at SHL Job Description Join a community that is shaping the future of work! SHL, People Science. People Answers. Are you a seasoned QA Engineer with a flair for innovation? Are you ready to shape the future of talent assessment and empower organizations to unlock their full potential? If so, we want you to be a part of the SHL Team! As a QA Engineer, you will be involved in creating and implementing software solutions that contribute to the development of our ground-breaking products. An excellent benefit package is offered in a culture where career development, with ongoing manager guidance, collaboration, flexibility, diversity, and inclusivity are all intrinsic to our culture. There is a huge investment in SHL currently so there’s no better time to become a part of something transformational. What You Will Be Doing Getting involved in engineering quality assurance and providing inputs when required. Create and develop test plans for various forms of testing. Conducts and/or participates in formal and informal test case reviews. Develop and initiate functional tests and regression tests. Rolling out improvements for testing and quality processes. Essential What we are looking for from you: Development experience – Java or JavaScript, CSS, HTML (Automation) Selenium WebDriver and page object design pattern (Automation) SQL server knowledge Test case management experience. Manual Testing Desirable Knowledge the basic concepts of testing Strong solution-finding experience Strong verbal and written communicator. Get In Touch Find out how this one-off opportunity can help you achieve your career goals by making an application to our knowledgeable and friendly Talent Acquisition team. Choose a new path with SHL. #CareersAtSHL #SHLHiringTalent #TechnologyJobs #QualityAssuranceJobs #CareerOpportunities #JobOpportunities About Us We unlock the possibilities of businesses through the power of people, science and technology. We started this industry of people insight more than 40 years ago and continue to lead the market with powerhouse product launches, ground-breaking science and business transformation. When you inspire and transform people’s lives, you will experience the greatest business outcomes possible. SHL’s products insights, experiences, and services can help achieve growth at scale. What SHL Can Offer You Diversity, equity, inclusion and accessibility are key threads in the fabric of SHL’s business and culture (find out more about DEI and accessibility at SHL ) Employee benefits package that takes care of you and your family. Support, coaching, and on-the-job development to achieve career success A fun and flexible workplace where you’ll be inspired to do your best work (find out more LifeAtSHL ) The ability to transform workplaces around the world for others. SHL is an equal opportunity employer. We support and encourage applications from a diverse range of candidates. We can, and do make adjustments to make sure our recruitment process is as inclusive as possible. SHL is an equal opportunity employer.": {
+  "role": "QA Engineer",
+  "job_levels": [
+   "Professional Individual Contributor"
+  ],
+  "max_duration_minutes": 60,
+  "needs": [
+   {
+    "what": "Java or JavaScript programming knowledge",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Selenium WebDriver automation skills",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "SQL server knowledge",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Manual and functional testing methodology",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Verbal and written communication skills",
+    "test_type": "P",
+    "priority": 2
+   },
+   {
+    "what": "Problem solving and solution-finding aptitude",
+    "test_type": "A",
+    "priority": 2
+   }
+  ],
+  "search_queries": [
+   "Java programming assessment",
+   "JavaScript coding test",
+   "Selenium WebDriver automation skills",
+   "SQL database knowledge",
+   "Software testing methodology",
+   "Verbal communication skills",
+   "Problem solving aptitude"
+  ]
+ },
+ "ICICI Bank Assistant Admin, Experience required 0-2 years, test should be 30-40 mins long": {
+  "role": "Assistant Admin",
+  "job_levels": [
+   "Entry-Level"
+  ],
+  "max_duration_minutes": 40,
+  "needs": [
+   {
+    "what": "Numerical reasoning",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Verbal reasoning",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Process monitoring and accuracy",
+    "test_type": "S",
+    "priority": 1
+   },
+   {
+    "what": "Administrative work style and personality",
+    "test_type": "P",
+    "priority": 2
+   },
+   {
+    "what": "Basic office software proficiency",
+    "test_type": "K",
+    "priority": 2
+   }
+  ],
+  "search_queries": [
+   "numerical reasoning test",
+   "verbal reasoning test",
+   "process monitoring assessment",
+   "administrative work style questionnaire",
+   "office software skills assessment"
+  ]
+ },
+ "We're looking for a Marketing Manager who can drive Recro’s brand positioning, community growth, and overall marketing strategy to fuel business growth. The ideal candidate is a strategic thinker, an execution-focused leader, and an expert in building high-performing marketing teams. About Recro Recro is a developer-focused platform that was founded to match individual expertise with the right opportunities seamlessly. We empower talented developers by providing them with relevant experience at fast-growing startups based on technical competencies and aspirations. These opportunities have a significant impact on their career success and help them become their best self. About The Role Develop and execute Recro’s marketing strategy to enhance community engagement, brand positioning, and industry presence. Lead the marketing team and oversee all functions, with a strong focus on community building, events, brand positioning, social media engagement, and market intelligence. Drive demand generation by leveraging community-driven initiatives, influencer partnerships, and strategic event participation. Organize and represent Recro at industry conferences, networking events, and developer meetups to strengthen brand positioning. Build and nurture relationships with industry influencers, developer communities, and partners to create brand advocates. Own the marketing funnel, ensuring continuous tracking, analysis, and optimization of community engagement and event performance. Collaborate with sales, business development, and leadership teams to align marketing strategies with business objectives and market trends. Manage marketing budgets, prioritizing event sponsorships, partnerships, and community-driven growth initiatives. Develop compelling content strategies to drive community interaction and thought leadership. Stay ahead of industry trends, competitor movements, and emerging social and market intelligence to maintain a competitive edge Requirements 5+ years of experience in B2B marketing with a strong focus on community building, events, and brand positioning. Has a deep understanding how demand generation works from traditional and new age channels Proven track record of executing large-scale events and community-driven initiatives. Experience in developing partnerships with industry influencers and thought leaders. Strong understanding of social media dynamics and community engagement strategies. Ability to leverage market intelligence and competitor insights to refine marketing strategies. Exceptional storytelling and brand communication skills. Hands-on experience with event management, sponsorships, and partnership collaborations. Experience in building a thriving developer or tech community is a plus. Open for flexible work timings as per target geographies. I have no bar on duration.": {
+  "role": "Marketing Manager",
+  "job_levels": [
+   "Manager"
+  ],
+  "max_duration_minutes": null,
+  "needs": [
+   {
+    "what": "Strategic thinking and cognitive aptitude",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Leadership and team management capabilities",
+    "test_type": "P",
+    "priority": 1
+   },
+   {
+    "what": "B2B marketing strategy and demand generation knowledge",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Community building and event management expertise",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Communication and stakeholder management skills",
+    "test_type": "C",
+    "priority": 2
+   },
+   {
+    "what": "Brand positioning and storytelling proficiency",
+    "test_type": "K",
+    "priority": 2
+   }
+  ],
+  "search_queries": [
+   "managerial leadership assessment",
+   "strategic thinking aptitude",
+   "B2B marketing knowledge",
+   "occupational personality questionnaire",
+   "stakeholder management and communication",
+   "event management and community building skills"
+  ]
+ },
+ "Based on the JD below recommend me assessment for the Consultant position in my organizations. The assessment should not be more than 90 mins b Description Job Purpose Responsibilities The Consultant role supports the broader professional services organization by leading the delivery of impactful client solutions and advising on client programs. Consultants are expected to deliver solutions, services, and insights that are driven by industry best practices and that positively impact client business objectives and partnerships. Individuals in this role provide I/O technical guidance to internal and external stakeholders, and drive continuous improvement related to project delivery. Primary Duties and Responsibilities Primary job duties and responsibilities include but may not be limited to: Planning, executing, and documenting projects related to clients’ talent assessment and development needs (e.g., job analysis, validation, leadership assessment, succession planning, program implementation, adverse impact analyses, best practices). Leading projects; ensuring overall quality for all client deliverables and guiding other to do the same. Serving as an expert resource to clients and internal stakeholders about issues related to talent assessment, selection, and development. Linking human capital insights to business outcomes and demonstrating ROI. Collaborating with members of the Sales team to manage existing programs and identify new business opportunities. Maintaining up-to-date knowledge of the field including empirical research, industry trends, and competitors. Providing talent analytics and data insights to technical and non-technical stakeholders. Contributing to the ongoing definition and development of SHL’s offerings and methodologies. Presenting to and interacting with senior client stakeholders. Providing thought leadership; working with delivery and commercial teams to drive improvements in the scoping and execution of projects/deliverables. Key Competencies: Decision Making Collaboration Building Relationships Creativity and Innovation Planning and Organizing Delivering Results Adaptability Qualifications include: A graduate degree in Industrial/Organizational psychology or a related discipline 2+ years of relevant work experience in applied talent assessment, talent management, or employee selection, including program design and implementation Client-facing delivery experience with design and implementation of talent assessment programs (including job analysis, criterion validation, content validation, and interviews) Selection system development and / or evaluation Proficient in at least one statistical program (e.g., SPSS, R) Strong communication skills and presenting technical results to non-technical stakeholders #IO #IndustrialPsychology #psychtalent #talentmanagement #talentassessment #psychometrics #consultant About Us We unlock the possibilities of businesses through the power of people, science, and technology. We started this industry of people insight more than 40 years ago and continue to lead the market with powerhouse product launches, ground-breaking science, and business transformation. When you inspire and transform people’s lives, you will experience the greatest business outcomes possible. SHL’s products insights, experiences, and services can help achieve growth at scale. More at shl.com. What SHL Can Offer You An inclusive culture. A fun and flexible workplace where you’ll be inspired to do your best work. Employee benefits package that takes care of you and your family. Support, coaching, and on-the-job development to achieve career success. The ability to transform workplaces around the world for others. SHL is an equal opportunity employer.": {
+  "role": "Consultant",
+  "job_levels": [
+   "Mid-Professional",
+   "Professional Individual Contributor"
+  ],
+  "max_duration_minutes": 90,
+  "needs": [
+   {
+    "what": "Industrial/Organizational Psychology knowledge",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Statistical analysis proficiency (SPSS, R)",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Verbal and numerical reasoning",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Client-facing communication and presentation skills",
+    "test_type": "C",
+    "priority": 1
+   },
+   {
+    "what": "Decision making and planning",
+    "test_type": "C",
+    "priority": 2
+   },
+   {
+    "what": "Collaboration and relationship building",
+    "test_type": "P",
+    "priority": 2
+   },
+   {
+    "what": "Adaptability and innovation",
+    "test_type": "P",
+    "priority": 2
+   }
+  ],
+  "search_queries": [
+   "Industrial Organizational Psychology knowledge test",
+   "Statistical analysis skills assessment",
+   "Critical reasoning for professionals",
+   "Occupational personality questionnaire",
+   "Client-facing communication skills assessment",
+   "Decision making and planning competencies"
+  ]
+ },
+ "I want to hire a Senior Data Analyst with 5 years of experience and expertise in SQL, Excel and Python. The assessment can be 1-2 hour long": {
+  "role": "Senior Data Analyst",
+  "job_levels": [
+   "Professional Individual Contributor"
+  ],
+  "max_duration_minutes": 120,
+  "needs": [
+   {
+    "what": "SQL programming proficiency",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Advanced Excel skills",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Python programming proficiency",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Numerical reasoning",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Analytical thinking and problem solving",
+    "test_type": "A",
+    "priority": 2
+   }
+  ],
+  "search_queries": [
+   "SQL programming skills assessment",
+   "Advanced Excel proficiency test",
+   "Python programming knowledge",
+   "Numerical reasoning aptitude",
+   "Analytical thinking and problem solving"
+  ]
+ },
+ "Looking to hire mid-level professionals who are proficient in Python, SQL and Java Script. Need an assessment package that can test all skills with max duration of 60 minutes.": {
+  "role": "Mid-level Software Developer",
+  "job_levels": [
+   "Mid-Professional"
+  ],
+  "max_duration_minutes": 60,
+  "needs": [
+   {
+    "what": "Python programming proficiency",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "SQL database knowledge",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "JavaScript programming proficiency",
+    "test_type": "K",
+    "priority": 1
+   }
+  ],
+  "search_queries": [
+   "Python programming skills assessment",
+   "SQL database knowledge test",
+   "JavaScript coding proficiency",
+   "Software development technical skills"
+  ]
+ },
+ "Job Description Join a community that is shaping the future of work! SHL, People Science. People Answers. Are you an AI enthusiastwith visionary thinking to conceptualize AI-based products? Are you looking to apply these skills in an environment where teamwork and collaboration are key to developing our digital product experiences? We are seeking a Research Engineer to join our team to deliver robust AI/ML models. You will closely work with the product team to spot opportunities to use AI in the current product stack and influence the product roadmap by incorporating AI-led features/products. An excellent benefits package is offered in a culture where career development, with ongoing manager guidance, collaboration, flexibility, diversity, and inclusivity are all intrinsic to our culture. There is a huge investment in SHL currently so there’s no better time to become a part of something transformational. What You Will Be Doing Develop and experiment with machine learning models like NLP, computer vision etc. Prototype and fine-tune generative AI models for text, image, speech, and video generation. Implement emerging LLM technologies and monitoring tools. Manage the entire AI/ML lifecycle from research to deployment and maintenance. Optimize models for scalability, efficiency, and performance. Collaborate with ML engineers for solution delivery and propose AI-driven enhancements. Contribute to research, documentation, and publications with AI/ML advancements. Essential What we are looking for from you: Relevant experience in AI/ML - NLP, speech processing, and computer vision. Proficiency in Python and ML frameworks such as TensorFlow, PyTorch, & OpenAI APIs. Good knowledge of ML theory deep learning, and statistical modeling. Desirable Familiarity with Generative AI (LLMs & RAG). Experience in prototyping and deploying AI. Agile and proactive thinking. Get In Touch Find out how this one-off opportunity can help you to achieve your career goals by making an application to our knowledgeable and friendly Talent Acquisition team. Choose a new path with SHL. #CareersAtSHL #SHLHiringTalent #AIJobs #ResearchJobs #MLJobs #CareerOpportunities #JobOpportunities About Us We unlock the possibilities of businesses through the power of people, science and technology. We started this industry of people insight more than 40 years ago and continue to lead the market with powerhouse product launches, ground-breaking science and business transformation. When you inspire and transform people’s lives, you will experience the greatest business outcomes possible. SHL’s products insights, experiences, and services can help achieve growth at scale. What SHL Can Offer You Diversity, equity, inclusion and accessibility are key threads in the fabric of SHL’s business and culture (find out more about DEI and accessibility at SHL ) Employee benefits package that takes care of you and your family. Support, coaching, and on-the-job development to achieve career success A fun and flexible workplace where you’ll be inspired to do your best work (find out more LifeAtSHL ) The ability to transform workplaces around the world for others. SHL is an equal opportunity employer. We support and encourage applications from a diverse range of candidates. We can, and do make adjustments to make sure our recruitment process is as inclusive as possible. Can you recommend some assessment that can help me screen applications. Time limit is less than 30 minutes": {
+  "role": "Research Engineer (AI/ML)",
+  "job_levels": [
+   "Professional Individual Contributor"
+  ],
+  "max_duration_minutes": 30,
+  "needs": [
+   {
+    "what": "Python programming proficiency",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Machine Learning and Deep Learning theory",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "NLP, Computer Vision, and Speech Processing knowledge",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Generative AI and LLM technical knowledge",
+    "test_type": "K",
+    "priority": 2
+   },
+   {
+    "what": "Cognitive ability and logical reasoning",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Teamwork and collaboration skills",
+    "test_type": "P",
+    "priority": 2
+   }
+  ],
+  "search_queries": [
+   "Python programming assessment",
+   "Machine Learning and Deep Learning knowledge test",
+   "Natural Language Processing skills",
+   "Generative AI and LLM technical assessment",
+   "General cognitive ability test",
+   "Teamwork and collaboration personality questionnaire"
+  ]
+ },
+ "I am hiring for an analyst and wants applications to screen using Cognitive and personality tests, what options are available within 45 mins.": {
+  "role": "Analyst",
+  "job_levels": [
+   "Professional Individual Contributor"
+  ],
+  "max_duration_minutes": 45,
+  "needs": [
+   {
+    "what": "Cognitive reasoning ability",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Personality and work style assessment",
+    "test_type": "P",
+    "priority": 1
+   }
+  ],
+  "search_queries": [
+   "General ability cognitive test",
+   "Occupational personality questionnaire",
+   "Numerical reasoning for analysts",
+   "Verbal reasoning for professionals",
+   "Work style and behavioral assessment"
+  ]
+ },
+ "I have a JD Job Description People Science. People Answers ! Do you love contributing to commercial growth and success? Join as a Presales Specialist! In this role, you’ll support the Presales function and commercial teams by building custom client demos, developing RFP responses, writing high quality Statements of Work, ensuring our deals are appropriately scoped and priced. An excellent benefits package is offered in a culture where career development, with ongoing manager guidance, collaboration, flexibility, diversity and inclusivity are all intrinsic to our culture. There is a huge investment in SHL currently so there ’ s no better time to become a part of something transformational. Hybrid working is available This role is based in the US. Candidates must be eligible to work in the US without sponsorship. SHL does not offer visa sponsorship. The Presales Specialist is responsible for creating, curating, and presenting compelling content to support the Solution Architects and Sales team during the presales phase. This includes: Building custom demos Responding to RFPs Maintaining knowledge of SHL commercial offerings, pricing, and platforms. Scoping support for commercial opportunities Creating compelling proposals Presenting Solution Vision to Customers Ensuring successful handover from pre-sales to delivery teams Maintaining domain expertise in the Talent Intelligence and HCM space Key Responsibilities Content Creation and Customization: Develop customized content, including proposal (RFI/RFP) presentations, product demos and Word/Excel proposals, to support the presales process. Create engaging content that clearly communicates the value proposition of SHL’s solutions and services Collaborate with Solution Architects and sales teams to ensure content aligns with client requirements, business goals, strategy Collaboration with Sales and Technical (CoE) Teams: Work closely with Centre of Excellence to understand client technical requirements and submission planning. Professional Services: be an expert on what products and services we deliver. Ensure all aspects of client engagements can be delivered and set realistic timelines Product: Allowing a solid understanding of our solutions and stay appraised of digital roadmap and releases Customer Engagement Support sales teams getting ready for client meetings, demos, and presentations Help refine product positioning and messaging to resonate with the client’s industry and business context. Content Strategy And Development Develop and maintain a local library of reusable content, templates, and resources for presales presentations, proposals, and client demos. Continuously assess the effectiveness of content and iterate based on client feedback and sales outcomes. Stay up to date with industry trends, competitor content, and customer preferences to enhance content quality Required Skills and Qualifications: Qualification in Technology, Marketing, Communications, Business, or a related field Ideally 2-4 years of experience in a Presales or commercial operations preferably within a technology, SaaS or services industry. Strong writing, editing, and presentation skills with an ability to craft clear, persuasive, and engaging content. Experience with design tools (e.g., PowerPoint, Synthesia, Adobe, Canva). Strong communication and collaboration skills to work cross-functional teams. Ability to quickly understand customer needs and develop content that resonates with different audiences. Attention to detail and ability to manage multiple content development projects simultaneously. Utility player! You thrive in the unknown and enjoy wearing multiple hats Desirable Presales tools: Walnut, Custom Report Developer tools Marketing skills: Canva, Synthesia Contracting skills: Experience writing Statements of work Proposal skills: populating responses to RFPs, Loopio Technical skills: understanding of HR technology and workflows. Experience solutioning complex integrations. Get In Touch Find out how this one-off opportunity can help you to achieve your career goals by making an application to our knowledgeable Talent Acquisition team. Choose a new path with SHL. #PreSalesOperations #SHL #CareersAtSHL About Us We unlock the possibilities of businesses through the power of people, science and technology. We started this industry of people insight more than 40 years ago and continue to lead the market with powerhouse product launches, ground-breaking science and business transformation. When you inspire and transform people’s lives, you will experience the greatest business outcomes possible. SHL’s products insights, experiences, and services can help achieve growth at scale. What SHL Can Offer You Diversity, equity, inclusion and accessibility are key threads in the fabric of SHL’s business and culture (find out more about DEI and accessibility at SHL ) Employee benefits package that takes care of you and your family. Support, coaching, and on-the-job development to achieve career success A fun and flexible workplace where you’ll be inspired to do your best work (find out more LifeAtSHL ) The ability to transform workplaces around the world for others. SHL is an equal opportunity employer. We support and encourage applications from a diverse range of candidates. We can, and do make adjustments to make sure our recruitment process is as inclusive as possible. Here and I have want them to give a test which is atleast 30 mins long": {
+  "role": "Presales Specialist",
+  "job_levels": [
+   "Mid-Professional"
+  ],
+  "max_duration_minutes": 30,
+  "needs": [
+   {
+    "what": "Verbal reasoning for complex proposal writing",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Numerical reasoning for pricing and scoping",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Professional communication and collaboration skills",
+    "test_type": "P",
+    "priority": 1
+   },
+   {
+    "what": "RFP response and proposal writing proficiency",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "HR technology and HCM domain knowledge",
+    "test_type": "K",
+    "priority": 2
+   },
+   {
+    "what": "Presentation and content creation skills",
+    "test_type": "S",
+    "priority": 2
+   },
+   {
+    "what": "Work style and adaptability in a fast-paced environment",
+    "test_type": "P",
+    "priority": 2
+   }
+  ],
+  "search_queries": [
+   "verbal reasoning test",
+   "numerical reasoning test",
+   "occupational personality questionnaire",
+   "business writing and communication assessment",
+   "sales and presales aptitude",
+   "HR technology domain knowledge"
+  ]
+ },
+ "I am new looking for new graduates in my sales team, suggest an 30 min long assessment": {
+  "role": "Graduate Sales Representative",
+  "job_levels": [
+   "Graduate"
+  ],
+  "max_duration_minutes": 30,
+  "needs": [
+   {
+    "what": "Numerical reasoning",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Verbal reasoning",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Sales personality and work style",
+    "test_type": "P",
+    "priority": 1
+   },
+   {
+    "what": "Situational judgement for sales",
+    "test_type": "B",
+    "priority": 2
+   }
+  ],
+  "search_queries": [
+   "Graduate sales aptitude test",
+   "Numerical reasoning for sales",
+   "Verbal reasoning for sales",
+   "Sales personality questionnaire",
+   "Situational judgement test for sales"
+  ]
+ },
+ "For Marketing - Content Writer Position Department: Marketing Location: Gurugram About Company ShopClues.com is India's leading e-commerce platform that is focused on changing the shopping scenario of the country. We are the one-stop platform for everything from electronics to fashion to home & kitchen. The company visions to be the largest and most customer-centric e-commerce platform for India. ShopClues.com has been operating out of Silicon Valley since February 2011 and has its headquarters in Gurugram. The Company launched its Beta version on 26th January 2012 and has been constantly evolving since then for the better. Our Culture We are a team of enthusiastic and determined individuals, who believe in working together with lots of energy, bringing continuous innovations to the organization, and celebrating every bit of it. We provide equal opportunity to each individual and look forward to executing the best ideas. The Typical Creative Process Involves Discussing the campaign's core message and target audience Brainstorming visual and copy ideas with other members of the creative team Visualizing different forms of communication approaches for various marketing platforms like Website, Email, Social, etc. for ShopClues. Generating Stories for Brands core blog, and other content-driven platforms. Overseeing the production phase till the final output. Experience in the publishing of Push Notification and unique Product Description.": {
+  "role": "Content Writer",
+  "job_levels": [
+   "Professional Individual Contributor"
+  ],
+  "max_duration_minutes": null,
+  "needs": [
+   {
+    "what": "Verbal reasoning and written communication proficiency",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Creative writing and content generation skills",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Collaboration and teamwork skills",
+    "test_type": "P",
+    "priority": 1
+   },
+   {
+    "what": "Marketing communication and brand storytelling",
+    "test_type": "K",
+    "priority": 2
+   },
+   {
+    "what": "Attention to detail for product descriptions and notifications",
+    "test_type": "S",
+    "priority": 2
+   }
+  ],
+  "search_queries": [
+   "verbal reasoning test",
+   "creative writing assessment",
+   "content marketing knowledge",
+   "interpersonal communication and teamwork",
+   "attention to detail simulation"
+  ]
+ },
+ "I want to hire a product manager with 3-4 years of work experience and expertise in SDLC, Jira and Confluence": {
+  "role": "Product Manager",
+  "job_levels": [
+   "Mid-Professional"
+  ],
+  "max_duration_minutes": null,
+  "needs": [
+   {
+    "what": "SDLC methodology knowledge",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Jira proficiency",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Confluence proficiency",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Cognitive reasoning ability",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Product management work style and personality",
+    "test_type": "P",
+    "priority": 2
+   }
+  ],
+  "search_queries": [
+   "SDLC methodology knowledge",
+   "Jira software proficiency",
+   "Confluence collaboration tool skills",
+   "General cognitive ability",
+   "Occupational personality questionnaire"
+  ]
+ },
+ "Suggest me an assessment for the JD below Job Description Find purpose in each day while contributing to a workplace revolution! SHL, People Science. People Answers. Are you a driven business professional eager to develop your career by contributing directly to business success? SHL is seeking a Finance & Operations Analyst to join our AMS team! The Finance & Operations Analyst will provide insights, analysis, and guidance to commercial teams to drive informed outcomes. This role bridges the gap between finance & operations and the business, ensuring alignment with the organization’s strategic goals and delivering value-added advice to improve performance. An excellent benefits package is offered in a culture where career development, with ongoing manager guidance, collaboration, flexibility, diversity and inclusivity are all intrinsic to our culture. There is a huge investment in SHL currently so there’s no better time to become a part of something transformational. Hybrid working is available. What You Will Be Doing Financial Reporting: Deliver accurate monthly management accounts, variance evaluation, and KPI insights to help data-driven decision-making. Budgeting & Forecasting: Assist in preparing budgets and forecasts, identifying financial risks, opportunities, and recommending strategic actions. Business Partnering: Act as the primary finance contact, collaborating with sales, marketing, and operations on pricing, investments, and business cases. Cost Management: Monitor and evaluate costs, ensuring budget alignment and identifying cost-saving opportunities without compromising service quality. Performance Insights: Track financial KPIs, providing actionable insights to enhance business performance and profitability. Process Improvement: Streamline financial processes, implement top practices, and guidance system enhancements for efficiency and accuracy. Ad-Hoc Analysis : Provide financial insights to assist business initiatives, projects, and outcomes. Assist senior finance team members with reporting, insight, and financial planning. What we are looking for from you: Experience in finance, accounting, business, or a related field. 1-2 years of experience in a financial, analytical, or commercial role. Experience in financial modeling, Excel, and accounting systems (e.g., SAP, Oracle, or similar). Knowledge of commercial operations and drivers of profitability. Strong analytical and critical thinking techniques with attention to detail. Excellent relationship-building and communication techniques, able to present financial data clearly to non-finance stakeholders. Proactive and self-motivated, with a collaborative approach to work. Get In Touch Find out how this one-off opportunity can help you to achieve your career goals by making an application to our knowledgeable and friendly Talent Acquisition team. Choose a new path with SHL. #CareersAtSHL #SHLHiringTalent #HybridRole # salesoperationsjobs #financeanalystjobs #salesjobs About Us We unlock the possibilities of businesses through the power of people, science and technology. We started this industry of people insight more than 40 years ago and continue to lead the market with powerhouse product launches, ground-breaking science and business transformation. When you inspire and transform people’s lives, you will experience the greatest business outcomes possible. SHL’s products insights, experiences, and services can help achieve growth at scale. What SHL Can Offer You Diversity, equity, inclusion and accessibility are key threads in the fabric of SHL’s business and culture (find out more about DEI and accessibility at SHL ) Employee benefits package that takes care of you and your family. Support, coaching, and on-the-job development to achieve career success A fun and flexible workplace where you’ll be inspired to do your best work (find out more LifeAtSHL ) The ability to transform workplaces around the world for others. SHL is an equal opportunity employer. We support and encourage applications from a diverse range of candidates. We can, and do make adjustments to make sure our recruitment process is as inclusive as possible.": {
+  "role": "Finance & Operations Analyst",
+  "job_levels": [
+   "Professional Individual Contributor"
+  ],
+  "max_duration_minutes": null,
+  "needs": [
+   {
+    "what": "Numerical reasoning",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Financial modeling and Excel proficiency",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Analytical and critical thinking",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Communication and stakeholder management",
+    "test_type": "P",
+    "priority": 2
+   },
+   {
+    "what": "Accounting systems knowledge (SAP/Oracle)",
+    "test_type": "K",
+    "priority": 2
+   },
+   {
+    "what": "Collaborative work style",
+    "test_type": "P",
+    "priority": 2
+   }
+  ],
+  "search_queries": [
+   "numerical reasoning test",
+   "advanced excel skills assessment",
+   "financial analysis aptitude",
+   "occupational personality questionnaire",
+   "business communication skills",
+   "critical thinking assessment"
+  ]
+ },
+ "I want to hire Customer support executives who are expert in English communication. We are looking for talented Customer Support specialists to join our Product operations team in India (Mumbai) Minna connects global banks and fintech with subscription businesses to give consumers self-serve subscription management in-app. Minna is a technology partner to top-tier financial institutions, fintech and subscription businesses, providing subscription management functionality for 50+ million banking and fintech customers across the United States, United Kingdom and Europe. Minna builds the infrastructure that links Subscription Merchants (such as Netflix, Spotify, Amazon) to leading Financial Institutions (Lloyds Bank, ING Belgium, Swedbank to name a few). This connection enables consumers to effortlessly manage their subscriptions by performing actions like canceling, pausing, or changing their plans. Responsibilities: Efficiently manage cancellations and monitor cancellation status for merchants Initiate and execute workflows for cancellations at various stages of the cancellation journey with merchants Provide friendly and efficient customer service support via chat, calls, emails, and other channels Familiarity with Minna’s Merchant Registry and classifications for merchants, services, and categories Proficiency in understanding subscription terms and pulling relevant information from internal systems to support Account Management, Sales, and other queries Conduct outbound calls to customers for subscription management and issue resolution Handle incoming queries from customers and merchants, ensuring timely resolution and escalation when necessary Collaborate with cross-functional teams to improve processes and enhance the customer experience Maintain accurate records and documentation of customer interactions and issue resolutions Based This role is based in Mumbai and will require daily commute. Requirements: Fluent in English with a minimum of 2-3 years of work experience in an International Call Center (US Voice Process or UK Voice Process) Comfortable working full-time in English and willing to work in US or UK shifts, must be flexible with work timings. Demonstrated ability to deliver excellent customer service and resolve issues with good judgment Strong analytical abilities for troubleshooting and problem-solving Appreciation for routine tasks and ability to follow clear instructions Comfortable multitasking to manage calls, emails, and chats simultaneously in an outbound calling process Strong communication skills, both verbal and written, with a friendly and professional tone Ability to adapt to a fast-paced and technologically advanced environment Detail-oriented with strong organizational skills and the ability to prioritize tasks effectively Our global benefits 25 days holiday plus public holidays Private health insurance Subscription allowance Find more information about our benefits here Minna is an equal opportunities employer and does not discriminate on the basis of race, nationality, ethnicity, skin colour, religion, disability or sexual orientation. We celebrate and embrace a diverse workforce and are committed to building a team that represents a variety of backgrounds, perspectives and skills.": {
+  "role": "Customer Support Executive",
+  "job_levels": [
+   "Professional Individual Contributor"
+  ],
+  "max_duration_minutes": null,
+  "needs": [
+   {
+    "what": "English language proficiency",
+    "test_type": "K",
+    "priority": 1
+   },
+   {
+    "what": "Customer service aptitude",
+    "test_type": "B",
+    "priority": 1
+   },
+   {
+    "what": "Verbal reasoning",
+    "test_type": "A",
+    "priority": 1
+   },
+   {
+    "what": "Numerical reasoning",
+    "test_type": "A",
+    "priority": 2
+   },
+   {
+    "what": "Interpersonal communication and collaboration",
+    "test_type": "P",
+    "priority": 1
+   },
+   {
+    "what": "Multitasking and process monitoring",
+    "test_type": "S",
+    "priority": 2
+   }
+  ],
+  "search_queries": [
+   "English language proficiency test",
+   "Customer service situational judgement",
+   "Verbal reasoning ability",
+   "Numerical reasoning for professionals",
+   "Occupational personality questionnaire",
+   "Process monitoring and multitasking simulation"
+  ]
+ }
+}
