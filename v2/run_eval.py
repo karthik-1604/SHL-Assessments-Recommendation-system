@@ -174,6 +174,33 @@ def main() -> None:
                 cells.append(f"{recall_at_k(preds[c][q], gold):.2f}" if q in preds[c] else "–")
         lines.append(f"| {q[:60].replace('|', '/')} | {len(gold)} | {len(set(gold) & ids)} | "
                      + " | ".join(cells) + " |")
+    # ---- per-query traces: what was asked, what was parsed, what each system returned ----
+    tr = ["# Per-query traces (labelled queries)", "",
+          "Legend: ✓ relevant and returned by the final system · ✗ relevant but missed · "
+          "∅ relevant but not in the catalogue (unreachable)", ""]
+    for q, gold in labels.items():
+        final = preds[FINAL].get(q, [])
+        tr += [f"## {q[:90]}", "", f"Query length: {len(q)} characters", ""]
+        if q in parsed_all:
+            p = parsed_all[q]
+            tr += [f"Parsed: role = {p['role']!r}; levels = {p['job_levels']}; "
+                   f"time limit = {p['max_duration_minutes']}",
+                   "Needs: " + "; ".join(f"{n['what']} ({n['test_type']}, p{n['priority']})" for n in p["needs"]),
+                   "Search queries: " + " | ".join(p["search_queries"]), ""]
+        tr.append("Relevant:")
+        for g in gold:
+            mark = "∅" if g not in ids else ("✓" if g in final else "✗")
+            name = by_id[g]["name"] if g in by_id else g
+            types = "".join(by_id[g]["type_codes"]) if g in by_id else "?"
+            tr.append(f"- {mark} {name} [{types}]")
+        for c in ("hybrid_raw", FINAL):
+            got = preds[c].get(q, [])
+            tr.append("")
+            tr.append(f"{c}: " + "; ".join(
+                f"{'**' if i in gold else ''}{by_id[i]['name']}{'**' if i in gold else ''}" for i in got))
+        tr.append("")
+    (out / "traces.md").write_text("\n".join(tr) + "\n", encoding="utf-8")
+
     lines += ["", f"LLM spend: {llm.spend_line()}"]
     if failures:
         lines += ["", "## Failures", *[f"- {x}" for x in failures]]
