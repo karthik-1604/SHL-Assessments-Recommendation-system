@@ -1,0 +1,47 @@
+name: evaluate v2
+
+# Manual only. Runs unit tests, then every configuration on the labelled queries, and uploads results.
+# LLM calls are hard-capped (MAX_LLM_CALLS); a full run needs about 38 (19 parses + 19 re-ranks).
+on:
+  workflow_dispatch:
+    inputs:
+      max_llm_calls:
+        description: "Hard cap on Gemini calls"
+        default: "45"
+      skip_llm:
+        description: "Run retrieval-only configurations (no API calls)"
+        type: boolean
+        default: false
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-bge-base-reranker-base-v1
+      - name: Install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-v2.txt
+      - name: Unit tests
+        run: python -m pytest -q tests_v2
+      - name: Evaluate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MAX_LLM_CALLS: ${{ inputs.max_llm_calls }}
+        run: python -m v2.run_eval ${{ inputs.skip_llm && '--skip-llm' || '' }}
+      - name: Summary
+        if: always()
+        run: test -f results/summary.md && cat results/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          path: results/

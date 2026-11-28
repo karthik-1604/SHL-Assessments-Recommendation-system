@@ -1,0 +1,7 @@
+# v2 only (the v1 requirements.txt is kept for the original submission).
+# torch is installed separately from the CPU wheel index in CI.
+numpy<2.3
+rank-bm25==0.2.2
+sentence-transformers==3.3.1
+requests>=2.31
+pytest>=8
